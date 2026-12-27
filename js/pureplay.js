@@ -6,7 +6,7 @@
 (function (SF) {
   'use strict';
 
-  SF.VERSION = '1.6.5b1';
+  SF.VERSION = '1.6.5b2';
 
   /* Portrait: a source taller than it is wide (the strip above the mat, the strip behind the border)
      gets the "portrait" class, so titles wrap and birds fly away from the golfer instead of across. */

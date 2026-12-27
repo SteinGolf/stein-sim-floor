@@ -2,6 +2,10 @@
 
 ## Unreleased (next version)
 
+## 1.6.5b2 — 2026-12-27
+
+No changes to the floor itself. The number follows the rest of the suite.
+
 ## 1.6.5b1 — 2026-12-27
 
 - **New name and place.** Stein Sim Floor is now SteinFloor, part of the Stein Golf Suite, in `D:\Stein Golf Suite\SteinFloor`. It comes in the suite's download.
