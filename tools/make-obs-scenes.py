@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build the importable OBS scene collection for the floor (obs/Stein-Floor-Scenes.json).
 
-    python3 tools/make-obs-scenes.py [install folder]      # default D:/stein-sim-floor-main
+    python3 tools/make-obs-scenes.py [install folder]      # default D:/Stein Golf Suite/SteinFloor
 
 Scenes:
   Stein - In Round      every in-round panel placed for Joshua's bay (canvas 1920 x 1080, nothing rotated:
                         the top of the canvas points at the Eye Mini, so tiles read upright from the stance)
+  Stein - GSPro         the simple GSPro floor, each piece a source of its own
   Stein - Calibration   grid.html filling the canvas, to photograph and fine-tune positions
 
 Who reads what: the animations (screen side) and the strip behind the border are for everyone, so they
@@ -16,12 +17,13 @@ Boxes are (x, y, w, h) on the OBS canvas. Each browser source renders at about t
 sharp text and is scaled into the box ("scale to inner bounds"), so you can resize it freely in OBS.
 """
 import json, sys, uuid, os
+from urllib.parse import quote
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else 'D:/stein-sim-floor-main').replace('\\', '/').rstrip('/')
+BASE = (sys.argv[1] if len(sys.argv) > 1 else 'D:/Stein Golf Suite/SteinFloor').replace('\\', '/').rstrip('/')
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'obs', 'Stein-Floor-Scenes.json')
 
 def url(page, q=''):
-    return 'http://absolute/' + BASE + '/' + page + (('?' + q) if q else '')
+    return 'http://absolute/' + quote(BASE, safe='/:') + '/' + page + (('?' + q) if q else '')
 
 # name, page, query, box (x, y, w, h), render scale, rotation (optional, degrees clockwise like OBS)
 # A rotated item: (x, y) is where its own top-left corner lands, and (w, h) is its size before turning.
@@ -51,6 +53,22 @@ IN_ROUND = [
 # Bay guides (from the same grid): Eye Mini and kit along row 0 from 5-0 to 14-0; the launch square on the
 # mat is x 700-1000, y 400-500 (7-5 to 9-4); the aim line is the line between rows 4 and 5 (y 500).
 CALIBRATION = [('Calibration Grid', 'grid.html', '', (0, 0, 1920, 1080), 1)]
+
+# The GSPro floor. Every piece is a source of its own, to move and size separately. This table is the only
+# place their starting positions are kept: running this file also writes it into js/gspro.js (the whole
+# floor as one page) and tools/stein-refresh-all.lua (the button that adds the scene).
+GSPRO = [(name, 'gspro.html', 'piece=' + piece, box, k, *rot) for name, piece, box, k, *rot in [
+    ('GSPro - Light',            'light',     (705, 280, 340, 340), 2),
+    ('GSPro - Club',             'club',      (655, 145, 440, 120), 2),
+    ('GSPro - Lie',              'lie',       (1105, 160, 320, 90), 2),
+    ('GSPro - To Pin',           'pin',       (310, 350, 350, 190), 2),
+    ('GSPro - Hole',             'hole',      (30, 1080, 1080, 260), 1, 270),   # screen side, for everyone
+    ('GSPro - Last Shot',        'last',      (1105, 345, 320, 220), 2),
+    ('GSPro - Dial Ball Speed',  'ball',      (1435, 300, 200, 200), 2),
+    ('GSPro - Dial Smash',       'smash',     (1435, 500, 200, 200), 2),
+    ('GSPro - Dial Club Speed',  'clubspeed', (1435, 700, 200, 200), 2),
+]]
+
 
 COMMON = {'prev_ver': 553648131, 'mixers': 255, 'sync': 0, 'flags': 0, 'volume': 1.0, 'balance': 0.5,
           'enabled': True, 'muted': False, 'push-to-mute': False, 'push-to-mute-delay': 0,
@@ -92,11 +110,12 @@ def scene(name, rows):
     sources.append(s); return s
 
 scene('Stein - In Round', IN_ROUND)
+scene('Stein - GSPro', GSPRO)
 scene('Stein - Calibration', CALIBRATION)
 
 collection = {
     'name': 'Stein Floor', 'current_scene': 'Stein - In Round', 'current_program_scene': 'Stein - In Round',
-    'scene_order': [{'name': 'Stein - In Round'}, {'name': 'Stein - Calibration'}],
+    'scene_order': [{'name': 'Stein - In Round'}, {'name': 'Stein - GSPro'}, {'name': 'Stein - Calibration'}],
     'sources': sources, 'groups': [], 'quick_transitions': [], 'transitions': [], 'saved_projectors': [],
     'current_transition': 'Fade', 'transition_duration': 300, 'preview_locked': False,
     'scaling_enabled': False, 'scaling_level': 0, 'scaling_off_x': 0.0, 'scaling_off_y': 0.0, 'modules': {}}
@@ -131,6 +150,18 @@ def preview_html():
 </div><script>function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('c').style.transform='scale('+s+')'}fit();addEventListener('resize',fit)</script></body></html>'''
 
 with open(os.path.join(os.path.dirname(OUT), '..', 'layout.html'), 'w') as f: f.write(preview_html())
+
+def between(path, start, end, body):
+    path = os.path.join(os.path.dirname(OUT), '..', path)
+    s = open(path, newline='').read()
+    a = s.index(start) + len(start); b = s.index(end, a)
+    with open(path, 'w', newline='') as f: f.write(s[:a] + body + s[b:])
+
+rows = [(nm, q.split('=')[1], *box, int(round(box[2] * k)), int(round(box[3] * k)), (rot or [0])[0]) for nm, page, q, box, k, *rot in GSPRO]
+between('js/gspro.js', '/* places (written by tools/make-obs-scenes.py) */\n', '  /* end of places */',
+        '  var PLACES = {\n' + ',\n'.join('    %s: [%g, %g, %g, %g, %g]' % (r[1], *r[2:6], r[8]) for r in rows) + '\n  };\n')
+between('tools/stein-refresh-all.lua', '-- GSPro pieces (written by make-obs-scenes.py): name, piece, x, y, width, height on the canvas, size of the page, rotation\n', '-- end of GSPro pieces',
+        'local GSPRO = {\n' + ''.join('  { "%s", "%s", %g, %g, %g, %g, %g, %g, %g },\n' % r for r in rows) + '}\n')
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, 'w') as f: json.dump(collection, f, indent=2)

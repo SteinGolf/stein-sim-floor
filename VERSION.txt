@@ -1,11 +1,11 @@
-Stein Sim Floor
-Version: 1.5.2b1
-Date: 2026-12-24
+SteinFloor
+Version: 1.6.5b4
+Date: 2026-12-27
 
-Open this file in your D:\stein-sim-floor-main folder and compare it with
-VERSION.txt on GitHub (github.com/ScubaJosh/stein-sim-floor). If the numbers
+Open this file in your D:\Stein Golf Suite\SteinFloor folder and compare it with
+VERSION.txt on GitHub (github.com/SteinGolf/stein-sim-floor). If the numbers
 match, you have the latest files. The same number appears in the OBS log on
-each [stein-floor] line (v=1.5.2b1) and at the top of gallery.html.
+each [stein-floor] line (v=1.6.5b4) and at the top of gallery.html.
 
 This is newer than 2.8. The number went down because all the Stein products now
 share one version number.

@@ -2,6 +2,36 @@
 
 ## Unreleased (next version)
 
+## 1.6.5b4 — 2026-12-27
+
+- **The GSPro floor in pieces.** The light, club, lie, to pin, hole, last shot and three dials are each an OBS source of their own (`gspro.html?piece=`). A new button in `tools/stein-refresh-all.lua`, "Add the GSPro scene", makes a scene with all of them; it leaves existing scenes alone.
+- New on it: hole, par and stroke on the screen side, the lie beside the club, yards left or right of the aim line, and dials for ball speed, smash and club speed, without sounds. `gspro.html` on its own is still the whole floor in one page, and now shows all of it; `show=club` or `show=light` shows less. Needs the console from the same version.
+- Dials: a putt after a full shot gets the putter's scale again instead of the last club's.
+
+## 1.6.5b3 — 2026-12-27
+
+- **A floor for GSPro.** `gspro.html` is one page, 1920 x 1080, built around the ball light: it spins when the ball is ready, turns solid white, and goes out when you hit. `show=light` is the light alone, `show=club` adds the club and the yards to the pin, `show=shot` adds the last shot. `x`, `y` and `size` move the light, in canvas pixels. `demo=1` plays pretend shots. It needs the console, and Uneekor's app connected to GSPro. The ready-made scenes have a new one, "Stein - GSPro".
+
+## 1.6.5b2 — 2026-12-27
+
+No changes to the floor itself. The number follows the rest of the suite.
+
+## 1.6.5b1 — 2026-12-27
+
+- **New name and place.** Stein Sim Floor is now SteinFloor, part of the Stein Golf Suite, in `D:\Stein Golf Suite\SteinFloor`. It comes in the suite's download.
+- **OBS: one button for a moved folder.** `tools\stein-refresh-all.lua` has a new button, "Use this folder for all Stein sources". It changes only the folder in each source's address, in the scene collection that's open. The ready-made scenes use the new folder.
+- **A log of its own.** When the floor connects, and any error on a page, goes in `SteinFloor\Logs` on the sim PC, and the console shows it. With the console's debug mode on, the pages also say what they are doing. Needs console 1.6.5b1 or newer; not used with `direct: '1'`.
+
+## 1.6.0b1 — 2026-12-27
+
+- **Settings from the console.** Your height, low point units, which way shots point, flipping the picture, sounds and standings can be changed in the console (Sim Floor > Settings). The floor reloads itself to use a change. A source's own address still wins, then the console, then `stein-settings.js`. Needs console 1.6.0b1 or newer; not used with `direct: '1'`.
+
+## 1.5.2b3 — 2026-12-24
+
+- **One PurePlay connection.** The floor now connects to the console on the sim PC (`ws://<host>:8780/floor`) instead of to PurePlay, so PurePlay sees one app for SteinDash, the voice caddie and the floor. The console has to be running (1.5.2b3 or newer). There is nothing to approve, and "Stein Floor" can be removed from PurePlay's Accessories.
+- `host` in `stein-settings.js` still means the sim PC, so a settings file from before works as it is. `port` is only used with `direct`. New: `consolePort` (8780) and `direct: '1'`, which connects to PurePlay without the console.
+- The floor goes blank while it's turned off in the console.
+
 ## 1.5.2b1 — 2026-12-24
 
 New numbering: the console, SteinDash, the voice caddie and the floor now share one version number, starting at 1.5.2b1 (b1 = beta 1). It comes after 2.8. Nothing on the floor changes, and the v2.8 PDFs still apply.

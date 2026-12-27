@@ -1,4 +1,4 @@
-/* Stein Sim Floor — shared styles for the data panel and the animation layer.
+/* SteinFloor — shared styles for the data panel and the animation layer.
    Everything is sized in vmin so each OBS Browser Source can be any size. */
 
 @font-face{font-family:"Stein Golf";src:url("../assets/SteinGolf.otf") format("opentype")}

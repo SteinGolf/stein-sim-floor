@@ -1,4 +1,4 @@
-/* Stein Sim Floor — combo and history panels:
+/* SteinFloor — combo and history panels:
      combos   speeds, distance, flight (launch · spin · descent), spins, delivery, putter
      history  dispersion, session
      game     leaderboard, longdrive, ctp, skins

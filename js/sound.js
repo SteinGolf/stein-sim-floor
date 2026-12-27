@@ -1,4 +1,4 @@
-/* Stein Sim Floor — synthesized sound effects (Web Audio, no audio files). */
+/* SteinFloor — synthesized sound effects (Web Audio, no audio files). */
 (function (SF) {
   'use strict';
 

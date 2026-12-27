@@ -1,9 +1,12 @@
-/* Stein Sim Floor — connection to the sim's Accessory API (WebSocket, protocol v1).
+/* SteinFloor — connection to the console on the sim PC (WebSocket, PurePlay's Accessory API v1).
+   The console holds the one connection to PurePlay and passes every event on, in PurePlay's own
+   format, at ws://<sim PC>:8780/floor. With direct=1 the floor connects to PurePlay by itself instead,
+   as its own app there; it never does that on its own.
    Classic script (not a module) so it loads from file:// inside an OBS Browser Source. */
 (function (SF) {
   'use strict';
 
-  SF.VERSION = '1.5.2b1';
+  SF.VERSION = '1.6.5b4';
 
   /* Portrait: a source taller than it is wide (the strip above the mat, the strip behind the border)
      gets the "portrait" class, so titles wrap and birds fly away from the golfer instead of across. */
@@ -18,18 +21,50 @@
 
   /* ---------- small shared helpers ---------- */
   /* Options come from the page address (?host=…&target=…). Anything the address leaves out falls back
-     to stein-settings.js in the floor folder (copy stein-settings.example.js and rename it), so the
+     to what was set in the console (SteinFloor > Settings), then to stein-settings.js in the floor folder (copy stein-settings.example.js and rename it), so the
      PurePlay address, your height and the like are typed once for every page. The address always wins. */
   var URLP = new URLSearchParams(location.search);
   SF.settings = (window.STEIN_SETTINGS && typeof window.STEIN_SETTINGS === 'object') ? window.STEIN_SETTINGS : {};
+  function own(k) {
+    if (URLP.has(k)) return URLP.get(k);
+    var v = SF.settings[k];
+    return v == null || v === '' ? null : String(v);
+  }
+  /* The console's floor settings arrive over the connection, after a page has read its options. So they
+     are kept in this browser, and the pages reload when they change. Not used with direct=1. */
+  var CONSOLE_KEY = 'steinfloor_console', CONSOLE_KEYS = ['height', 'units', 'target', 'mirror', 'sound', 'standings'];
+  function pick(o) {
+    var out = {};
+    CONSOLE_KEYS.forEach(function (k) { if (o && typeof o[k] === 'string' && o[k] !== '') out[k] = o[k]; });
+    return out;
+  }
+  function stored() { try { return pick(JSON.parse(localStorage.getItem(CONSOLE_KEY) || '{}')); } catch (e) { return {}; } }
+  var fromConsole = own('direct') === '1' ? {} : stored();
   SF.params = {
-    get: function (k) {
-      if (URLP.has(k)) return URLP.get(k);
-      var v = SF.settings[k];
-      return v == null || v === '' ? null : String(v);
-    },
-    has: function (k) { return URLP.has(k) || (SF.settings[k] != null && SF.settings[k] !== ''); }
+    get: function (k) { return !URLP.has(k) && fromConsole[k] != null ? fromConsole[k] : own(k); },
+    has: function (k) { return SF.params.get(k) !== null; }
   };
+  /* Keeps new console settings and reloads the page to use them. Returns true when it's going to. If they
+     can't be saved here the page stays as it is, or it would reload forever. */
+  SF.useConsoleSettings = function (data) {
+    var now = JSON.stringify(pick(data));
+    if (own('direct') === '1' || now === JSON.stringify(fromConsole)) return false;
+    try { localStorage.setItem(CONSOLE_KEY, now); } catch (e) { /* checked below */ }
+    if (JSON.stringify(stored()) !== now) return false;
+    clearTimeout(reloadTimer);
+    reloadTimer = setTimeout(function () { location.reload(); }, 400);     // long enough to tell the other sources
+    return true;
+  };
+  var reloadTimer;
+  /* What this page really uses, so the console can show it. */
+  function inUse() {
+    var get = SF.params.get;
+    return {
+      height: get('height') || '', units: (get('units') || '').toLowerCase() === 'cm' ? 'cm' : 'in',
+      target: (get('target') || 'right').toLowerCase(), mirror: get('mirror') === '1' ? '1' : '0',
+      sound: get('sound') === '0' ? '0' : '1', standings: get('standings') === '0' ? '0' : '1'
+    };
+  }
   SF.num = function (k, d) { var v = parseFloat(SF.params.get(k)); return isFinite(v) ? v : d; };
   SF.M_TO_YD = 1.0936133; SF.M_TO_FT = 3.2808399; SF.MS_TO_MPH = 2.2369363;
   SF.yd = function (m) { return m == null ? null : m * SF.M_TO_YD; };
@@ -57,37 +92,51 @@
   };
 
   /* ---------- the connection ----------
-     opts: { key, name, onEvent(name, data, msg), onRestart() } */
+     opts: { key, name, onEvent(name, data, msg), onRestart(), sim, onDown() }
+     sim: 'gspro' asks the console for the GSPro floor's feed instead of PurePlay's (js/gspro.js). */
   SF.connect = function (opts) {
     var host = SF.params.get('host') || '127.0.0.1';  // 127.0.0.1, not localhost: the sim is IPv4-only
-    var port = SF.num('port', 9770);
+    var direct = SF.params.get('direct') === '1' && !opts.sim;
+    var port = direct ? SF.num('port', 9770) : SF.num('consolePort', 8780);
+    var url = 'ws://' + host + ':' + port + (direct ? '/' : '/floor') + (opts.sim ? '?sim=' + opts.sim : '');
+    var who = direct ? 'Sim' : 'Console';
     var tokenKey = 'steinfloor_token_' + opts.key;
     var ws, timer, refreshTimer, backoff = 1000, lastSeq = 0, serverId = null, retryAfter = 0;
 
     function getToken() {
+      if (!direct) return null;                 // the console is already approved in PurePlay
       if (SF.params.get('token')) return SF.params.get('token');
       try { return localStorage.getItem(tokenKey); } catch (e) { return null; }
     }
     function setToken(t) {
+      if (!direct) return;
       try { if (t) localStorage.setItem(tokenKey, t); else localStorage.removeItem(tokenKey); } catch (e) { /* storage off */ }
     }
     function send(obj) { try { ws.send(JSON.stringify(obj)); } catch (e) { /* socket gone */ } }
 
-    var stopped = false;
-    function retry(ms) {
+    /* What went wrong on a page, for SteinFloor's log on the sim PC. Kept until the console answers. */
+    var paired = false, notes = [];
+    function note(n) {
+      if (direct) return;
+      if (paired) send({ type: 'log', data: n });
+      else if (notes.length < 50) notes.push(n);
+    }
+
+    var stopped = false, quiet = false;
+    function retry(ms, text) {
       if (stopped) return;
       clearTimeout(timer);
       var wait = ms || backoff;
-      SF.status('Sim not reachable — retrying in ' + Math.round(wait / 1000) + 's', 'wait');
+      SF.status(text || who + ' not reachable — retrying in ' + Math.round(wait / 1000) + 's', 'wait');
       timer = setTimeout(open, wait);
-      backoff = Math.min(backoff * 2, 30000);
+      backoff = Math.min(backoff * 2, direct ? 30000 : 5000);
     }
 
     function open() {
-      SF.status('Connecting to sim at ' + host + ':' + port + '…', 'wait');
+      if (!quiet) SF.status('Connecting to ' + who.toLowerCase() + ' at ' + host + ':' + port + '…', 'wait');
       retryAfter = 0;
       try {
-        ws = new WebSocket('ws://' + host + ':' + port + '/', 'binary'); // "binary" is the only subprotocol offered
+        ws = new WebSocket(url, 'binary'); // "binary" is the only subprotocol offered
       } catch (e) { retry(); return; }
       ws.binaryType = 'arraybuffer';
 
@@ -100,14 +149,24 @@
             if (serverId && m.data && m.data.serverInstanceId !== serverId && opts.onRestart) opts.onRestart();
             serverId = m.data && m.data.serverInstanceId;
             lastSeq = 0;
-            send({ type: 'pair', id: 'pair', data: { client: opts.name, version: SF.VERSION, token: getToken() } });
+            if (SF.setVerbose) SF.setVerbose(false);    // the console says so next if debug mode is on
+            send({ type: 'pair', id: 'pair', data: { client: opts.name, version: SF.VERSION, token: getToken(), settings: direct ? undefined : inUse() } });
+            break;
+          case 'floor.settings':
+            if (SF.useConsoleSettings(m.data) && SF.passSettings) SF.passSettings(m.data);
+            break;
+          case 'floor.debug':
+            if (SF.setVerbose) SF.setVerbose(!!(m.data && m.data.on));
             break;
           case 'pairing.pending':
             SF.status('Approve “' + opts.name + '” in the sim', 'wait');
             break;
           case 'paired':
             setToken(m.data.token);
-            backoff = 1000;
+            backoff = 1000; quiet = false; paired = true;
+            notes.splice(0).forEach(note);
+            if (SF.setOff) SF.setOff(false);
+            if (opts.sim) break;                      // its feed says what it's waiting for, and needs no subscribing
             SF.status('Connected', 'ok');
             send({ type: 'subscribe', id: 'sub', data: { snapshot: true } });
             break;
@@ -118,6 +177,9 @@
               // Another source's approval prompt was already showing: back off and try again (by then the key is saved).
               if (m.id === 'pair' && m.error.code === 'bad_request') { try { ws.close(); } catch (err) { /* ignore */ } }
             }
+            break;
+          case 'floor.gspro':
+            opts.onEvent(m.type, m.data || {}, m);
             break;
           case 'event':
             if (lastSeq && m.seq !== lastSeq + 1) send({ type: 'state.get', id: 'resync' }); // missed something
@@ -134,7 +196,13 @@
       };
 
       ws.onclose = function (e) {
+        paired = false;
         if (stopped) return;
+        if (opts.onDown) opts.onDown();
+        if (SF.setOff) SF.setOff(e.code === 4410);
+        quiet = e.code === 4410 || e.code === 4503;                              // the console is there: don't flicker between two messages
+        if (e.code === 4410) { retry(2000, 'Turned off in the console'); return; }
+        if (e.code === 4503) { retry(2000, 'Waiting for PurePlay'); return; }
         if (e.code === 4401) { setToken(null); retry(1000); return; }           // token rejected / app removed
         if (e.code === 4403) { SF.status('The sim refused this app. Check Settings > Accessories, then refresh this source.', 'err'); return; }
         if (e.code === 4408) { SF.status('Approval timed out — asking again shortly', 'wait'); retry(5000); return; }
@@ -144,6 +212,6 @@
     }
 
     open();
-    return { stop: function () { stopped = true; clearTimeout(timer); clearTimeout(refreshTimer); try { ws.close(1000); } catch (e) { /* already closed */ } } };
+    return { note: note, stop: function () { stopped = true; clearTimeout(timer); clearTimeout(refreshTimer); try { ws.close(1000); } catch (e) { /* already closed */ } } };
   };
 })(window.SF = window.SF || {});
