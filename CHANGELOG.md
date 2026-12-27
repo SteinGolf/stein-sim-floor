@@ -2,6 +2,8 @@
 
 ## Unreleased (next version)
 
+## 1.6.5b4 — 2026-12-27
+
 - **The GSPro floor in pieces.** The light, club, lie, to pin, hole, last shot and three dials are each an OBS source of their own (`gspro.html?piece=`). A new button in `tools/stein-refresh-all.lua`, "Add the GSPro scene", makes a scene with all of them; it leaves existing scenes alone.
 - New on it: hole, par and stroke on the screen side, the lie beside the club, yards left or right of the aim line, and dials for ball speed, smash and club speed, without sounds. `gspro.html` on its own is still the whole floor in one page, and now shows all of it; `show=club` or `show=light` shows less. Needs the console from the same version.
 - Dials: a putt after a full shot gets the putter's scale again instead of the last club's.
