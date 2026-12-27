@@ -1,4 +1,4 @@
-/* Stein Sim Floor — starts a layer and shares ONE connection to the sim across every source.
+/* SteinFloor — starts a layer and shares ONE connection to the sim across every source.
 
    All Stein Floor sources (data panel, each tile, animations) run at the same time in OBS.
    They elect a "leader" among themselves over a BroadcastChannel: the leader connects to the
@@ -33,6 +33,35 @@
       if (ch && isLeader) ch.postMessage({ t: 'off', on: off });
     };
 
+    /* Errors and notes go to SteinFloor's log on the sim PC, through whichever source holds the
+       connection. Level is error, info or debug; debug ones are only sent while the console's debug
+       mode is on. The same line isn't sent over and over. */
+    var verbose = false, lastNote = '', lastNoteAt = 0;
+    SF.note = function (level, text) {
+      text = String(text).slice(0, 500);
+      if (level === 'debug' && !verbose) return;
+      if (text === lastNote && Date.now() - lastNoteAt < 10000) return;
+      lastNote = text; lastNoteAt = Date.now();
+      passNote({ level: level, page: page, text: text });
+    };
+    var held = [], obsVisible = true;            // held: from before anyone was leading
+    function passNote(n) {
+      if (isLeader && source) { if (source.note) source.note(n); }
+      else if (!isLeader && ch && lastBeat) ch.postMessage({ t: 'note', note: n });
+      else if (held.length < 20) held.push(n);
+    }
+    function flushNotes() { held.splice(0).forEach(passNote); }
+    SF.setVerbose = function (on) {
+      if (verbose === !!on) return;
+      verbose = !!on;
+      if (ch && isLeader) ch.postMessage({ t: 'verbose', on: verbose });
+      SF.note('debug', 'debug mode on, version ' + SF.VERSION + ', ' + innerWidth + ' x ' + innerHeight + ', ' + (visible() ? 'showing' : 'hidden'));
+    };
+    window.addEventListener('error', function (e) {
+      if (e.message) SF.note('error', e.message + ' (' + String(e.filename || '').split(/[?#]/)[0].split('/').pop() + ' line ' + e.lineno + ')');
+    });
+    window.addEventListener('unhandledrejection', function (e) { SF.note('error', (e.reason && e.reason.message) || e.reason); });
+
     // Changed in the console: the leader hears it and tells the rest.
     SF.passSettings = function (data) { if (ch && isLeader) ch.postMessage({ t: 'settings', data: data }); };
 
@@ -47,11 +76,12 @@
 
     var page = (window.STEIN_TILE || SF.params.get('show') || location.pathname.split('/').pop() || '?');
     function diag(msg) {
+      SF.note('info', msg);
       try { console.error('[stein-floor] ' + page + ': ' + msg + ' | origin=' + location.origin + ' bc=' + ('BroadcastChannel' in window) + ' ls=' + (function () { try { localStorage.setItem('_t', '1'); return 'ok'; } catch (e) { return 'off'; } })() + ' v=' + SF.VERSION + ' sim=' + (SF.params.get('host') || '127.0.0.1') + (SF.settings && SF.settings.host && !/[?&]host=/.test(location.search) ? ' (settings)' : '')); } catch (e) { /* ignore */ }
     }
     function deliver(name, data, meta) {
       if (SF.debug) SF.debug(name, data);
-      try { opts.onEvent(name, data || {}, meta || {}); } catch (e) { if (window.console) console.error(e); }
+      try { opts.onEvent(name, data || {}, meta || {}); } catch (e) { if (window.console) console.error(e); SF.note('error', name + ': ' + (e && e.message || e)); }
     }
 
     // Everyone keeps recent history, so whoever leads next can catch late joiners up.
@@ -100,6 +130,7 @@
       diag(shared ? 'leading (connecting for everyone)' : 'sharing unavailable, connecting on its own');
       SF.status = function (text, kind) {
         lastStatus = [text, kind];
+        SF.note('debug', text);
         baseStatus(text, kind);
         if (ch && isLeader) ch.postMessage({ t: 'status', text: text, kind: kind });
       };
@@ -116,6 +147,7 @@
       } else {
         source = SF.connect({ key: shared ? 'hub' : opts.key, name: shared ? 'Stein Floor' : opts.name, onEvent: onEvent, onRestart: opts.onRestart });
       }
+      flushNotes();
       if (ch) { beat(); beatTimer = setInterval(beat, BEAT_MS); }
     }
     function beat() { if (ch && isLeader) ch.postMessage({ t: 'beat', id: myId, vis: visible() }); }
@@ -135,13 +167,14 @@
     /* A source that OBS isn't showing (in another scene, or hidden) gets put to sleep by the browser and
        only wakes about once a minute. So a visible source should hold the connection: visible beats
        hidden, then the lower id wins. */
-    var obsVisible = true, leaderVis = true, takeoverTimer = null;
+    var leaderVis = true, takeoverTimer = null;
     function visible() { return obsVisible && !document.hidden; }
     function maybeTakeOver() {
       if (isLeader || leaderVis || !visible() || takeoverTimer) return;
       takeoverTimer = setTimeout(function () { takeoverTimer = null; if (!isLeader && !leaderVis && visible()) lead(); }, 200 + Math.random() * 600);
     }
     function visChanged() {
+      SF.note('debug', visible() ? 'showing' : 'hidden');
       if (isLeader) beat();            // tell the others straight away
       else maybeTakeOver();
     }
@@ -159,22 +192,25 @@
           if ((theirs && !mine) || (theirs === mine && m.id < myId)) stepDown(); else { beat(); return; }
         }
         lastBeat = Date.now(); leaderVis = theirs;
+        flushNotes();
         maybeTakeOver();
         return;
       }
       if (m.t === 'sync') {
-        if (isLeader) { beat(); ch.postMessage({ t: 'replay', to: m.from, events: cache, status: lastStatus, off: off }); }
+        if (isLeader) { beat(); ch.postMessage({ t: 'replay', to: m.from, events: cache, status: lastStatus, off: off, verbose: verbose }); }
         return;
       }
+      if (m.t === 'note') { if (isLeader) passNote(m.note); return; }
       if (isLeader) return;
       if (!followLogged && (m.t === 'ev' || m.t === 'replay' || m.t === 'status')) { followLogged = true; diag('following the leader (sharing works)'); }
       if (m.t === 'ev') { lastBeat = Date.now(); remember(m.name, m.data, m.refresh ? { requestId: 'turns' } : null); deliver(m.name, m.data); }
       else if (m.t === 'settings') { lastBeat = Date.now(); SF.useConsoleSettings(m.data); }
+      else if (m.t === 'verbose') { lastBeat = Date.now(); SF.setVerbose(m.on); }
       else if (m.t === 'off') { lastBeat = Date.now(); blank(m.on); }
       else if (m.t === 'status') { lastBeat = Date.now(); baseStatus(m.text, m.kind); }
       else if (m.t === 'replay' && m.to === myId) {
         lastBeat = Date.now();
-        blank(m.off);
+        blank(m.off); verbose = !!m.verbose;
         if (m.status) baseStatus(m.status[0], m.status[1]);
         cache = (m.events || []).slice();
         cache.forEach(function (ev) { deliver(ev[0], ev[1], { replay: true }); });

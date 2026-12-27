@@ -1,4 +1,4 @@
-/* Stein Sim Floor — picture tiles: strike map, spin axis ball, wind, fairways, greens, scorecard,
+/* SteinFloor — picture tiles: strike map, spin axis ball, wind, fairways, greens, scorecard,
    plus the bar under the smash number. A first pass at each; artwork can be swapped (see
    assets/art/README.txt). Listens to the same events as the data tiles (wraps SF.data.handle). */
 (function (SF) {

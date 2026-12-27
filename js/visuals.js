@@ -1,4 +1,4 @@
-/* Stein Sim Floor — graphic tiles. First one: the club path / face view (show=path).
+/* SteinFloor — graphic tiles. First one: the club path / face view (show=path).
 
    A top-down view of impact, drawn in a fixed frame and then turned to match the floor:
      frame: target to the RIGHT, right-handed golfer standing at the TOP (so "out", away from the

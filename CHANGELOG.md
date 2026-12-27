@@ -2,6 +2,12 @@
 
 ## Unreleased (next version)
 
+## 1.6.5b1 — 2026-12-27
+
+- **New name and place.** Stein Sim Floor is now SteinFloor, part of the Stein Golf Suite, in `D:\Stein Golf Suite\SteinFloor`. It comes in the suite's download.
+- **OBS: one button for a moved folder.** `tools\stein-refresh-all.lua` has a new button, "Use this folder for all Stein sources". It changes only the folder in each source's address, in the scene collection that's open. The ready-made scenes use the new folder.
+- **A log of its own.** When the floor connects, and any error on a page, goes in `SteinFloor\Logs` on the sim PC, and the console shows it. With the console's debug mode on, the pages also say what they are doing. Needs console 1.6.5b1 or newer; not used with `direct: '1'`.
+
 ## 1.6.0b1 — 2026-12-27
 
 - **Settings from the console.** Your height, low point units, which way shots point, flipping the picture, sounds and standings can be changed in the console (Sim Floor > Settings). The floor reloads itself to use a change. A source's own address still wins, then the console, then `stein-settings.js`. Needs console 1.6.0b1 or newer; not used with `direct: '1'`.

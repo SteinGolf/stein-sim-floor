@@ -1,14 +1,14 @@
-# Stein Sim Floor
+# SteinFloor
 
-**Current version: 1.6.0b1** (newer than 2.8; all the Stein products now share one version number) (also in `VERSION.txt`). Compare the `VERSION.txt` in your folder with the one on GitHub to know whether you're up to date.
+**Current version: 1.6.5b1** (newer than 2.8; all the Stein products now share one version number) (also in `VERSION.txt`). Compare the `VERSION.txt` in your folder with the one on GitHub to know whether you're up to date.
 
 **Settings, typed once (`stein-settings.js`):** copy `stein-settings.example.js` in the floor folder, name the copy `stein-settings.js`, and fill in what you need: the sim PC's address (`host`) if OBS runs on a different PC, your `height` and `units` for the low point. Every page uses it; a source's own `?host=` still wins. Updates never include `stein-settings.js`, so unzipping a new version keeps yours. No file, or nothing filled in, works with everything on the same PC.
 
-**Settings from the console:** your height, low point units, which way shots point, flipping the picture, sounds and standings can be changed in the console on the sim PC (Sim Floor > Settings), and every page reloads itself to use them. They win over `stein-settings.js`; an option in a source's own address wins over both.
+**Settings from the console:** your height, low point units, which way shots point, flipping the picture, sounds and standings can be changed in the console on the sim PC (SteinFloor > Settings), and every page reloads itself to use them. They win over `stein-settings.js`; an option in a source's own address wins over both.
 
 **Running OBS on a second PC:** find the sim PC's address: it's the number in the address the iPad uses, such as `192.168.1.23` (reserve it in your router so it doesn't change). On the second PC put the floor folder, OBS and the floor projector, and set `host` in `stein-settings.js` to that address. There is nothing to approve. Use a wired network if you can; the connection is unencrypted, so home network only.
 
-**Docs (PDF, one per version, in `docs/`):** *Panels & Options* (setup, floor layout, every option), *Tile Reference* (a section per tile: address, every `?` / `&` option, OBS Interact keys, debug options and a picture) and *Animation Workbook* (every animation with screenshots). The newest PDFs are the v2.8 ones, which also cover 1.6.0b1, except that the floor now connects through the console and can be set up there (below).
+**Docs (PDF, one per version, in `docs/`):** *Panels & Options* (setup, floor layout, every option), *Tile Reference* (a section per tile: address, every `?` / `&` option, OBS Interact keys, debug options and a picture) and *Animation Workbook* (every animation with screenshots). The newest PDFs are the v2.8 ones, which also cover 1.6.5b1, except that the floor now connects through the console and can be set up there (below).
 
 Floor projection for the Stein Golf sim bay. It works with Pureplay and runs as three OBS sources on the overhead (downward) projector:
 
@@ -25,10 +25,12 @@ It reads live from the console on the sim PC (`ws://127.0.0.1:8780/floor`, read-
 
 The floor can be turned off in the console, which blanks every source until you turn it on again. To use the floor without the console, set `direct: '1'` in `stein-settings.js`: it then connects to PurePlay as its own app, "Stein Floor", which takes a second place in PurePlay's list.
 
+**If the floor's folder moved** (it used to be `D:\stein-sim-floor-main`): in OBS open *Tools > Scripts*, remove the old `stein-refresh-all.lua`, click **+** and pick the one in the new folder's `tools`, then click **Use this folder for all Stein sources**. Only the folder in each address changes; sizes, positions and options stay. It works on the scene collection that's open, so do it once in each. A refresh hotkey has to be set again.
+
 ## One-time setup
 
 ### 1. Get the files on the sim PC
-Clone or download this repo onto the sim PC, for example `D:\stein-sim-floor-main` (the paths below assume that folder, with `fx.html` directly inside it).
+Extract the Stein Golf Suite download to `D:\`, which puts the floor in `D:\Stein Golf Suite\SteinFloor` (the paths below assume that folder, with `fx.html` directly inside it).
 
 ### 2. Start the console
 Start the console (`SteinDash.exe`) and approve it in PurePlay once, as its own guide explains. The floor has nothing to approve.
@@ -39,7 +41,7 @@ Create a scene named **Floor** and add three sources.
 **a) Stein logo** – *Sources > + > Image* and pick `assets/stein-logo-cream.png`. Drag it above the hitting area.
 
 **b) Data panel** – *Sources > + > Browser*
-- Tick **Local file** and pick `data.html` (or untick it and use `http://absolute/D:/stein-sim-floor-main/data.html`).
+- Tick **Local file** and pick `data.html` (or untick it and use `http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/data.html`).
 - Width **1600**, height **900**.
 - Leave **Custom CSS** as OBS fills it (that keeps the background transparent).
 - Place and size it where you want it on the mat.
@@ -53,7 +55,7 @@ Create a scene named **Floor** and add three sources.
 
 Turn on **Refresh browser when scene becomes active** for both browser sources. Then right-click the **Floor** scene and choose **Fullscreen Projector (Scene) → [the floor projector]**. In OBS Settings > General, turn on **Save projectors on exit** so the floor comes back on its own.
 
-**d) Single tiles (optional, instead of or alongside the data panel)** – one *Browser* source per item: tick **Local file** and **Browse** to the tile's file in the `tiles` folder, e.g. `D:\stein-sim-floor-main\tiles\shape.html`. The file name is the tile name in the table below (`club.html`, `tracer.html`, `ready.html`…).
+**d) Single tiles (optional, instead of or alongside the data panel)** – one *Browser* source per item: tick **Local file** and **Browse** to the tile's file in the `tiles` folder, e.g. `D:\Stein Golf Suite\SteinFloor\tiles\shape.html`. The file name is the tile name in the table below (`club.html`, `tracer.html`, `ready.html`…).
 
 > Why separate files: OBS won't load `file:///` addresses typed into the URL box, and its *Local file* option drops anything after a `?`. One file per tile avoids both. The options further down (`&width=`, `&ring=`, `&align=`…) need the URL form `tile.html?show=…`, so if you want one of them baked into a tile, ask and it can be added as its own file.
 

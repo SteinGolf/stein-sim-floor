@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the importable OBS scene collection for the floor (obs/Stein-Floor-Scenes.json).
 
-    python3 tools/make-obs-scenes.py [install folder]      # default D:/stein-sim-floor-main
+    python3 tools/make-obs-scenes.py [install folder]      # default D:/Stein Golf Suite/SteinFloor
 
 Scenes:
   Stein - In Round      every in-round panel placed for Joshua's bay (canvas 1920 x 1080, nothing rotated:
@@ -16,12 +16,13 @@ Boxes are (x, y, w, h) on the OBS canvas. Each browser source renders at about t
 sharp text and is scaled into the box ("scale to inner bounds"), so you can resize it freely in OBS.
 """
 import json, sys, uuid, os
+from urllib.parse import quote
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else 'D:/stein-sim-floor-main').replace('\\', '/').rstrip('/')
+BASE = (sys.argv[1] if len(sys.argv) > 1 else 'D:/Stein Golf Suite/SteinFloor').replace('\\', '/').rstrip('/')
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'obs', 'Stein-Floor-Scenes.json')
 
 def url(page, q=''):
-    return 'http://absolute/' + BASE + '/' + page + (('?' + q) if q else '')
+    return 'http://absolute/' + quote(BASE, safe='/:') + '/' + page + (('?' + q) if q else '')
 
 # name, page, query, box (x, y, w, h), render scale, rotation (optional, degrees clockwise like OBS)
 # A rotated item: (x, y) is where its own top-left corner lands, and (w, h) is its size before turning.

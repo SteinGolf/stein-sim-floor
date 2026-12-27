@@ -1,4 +1,4 @@
-/* Stein Sim Floor — connection to the console on the sim PC (WebSocket, PurePlay's Accessory API v1).
+/* SteinFloor — connection to the console on the sim PC (WebSocket, PurePlay's Accessory API v1).
    The console holds the one connection to PurePlay and passes every event on, in PurePlay's own
    format, at ws://<sim PC>:8780/floor. With direct=1 the floor connects to PurePlay by itself instead,
    as its own app there; it never does that on its own.
@@ -6,7 +6,7 @@
 (function (SF) {
   'use strict';
 
-  SF.VERSION = '1.6.0b1';
+  SF.VERSION = '1.6.5b1';
 
   /* Portrait: a source taller than it is wide (the strip above the mat, the strip behind the border)
      gets the "portrait" class, so titles wrap and birds fly away from the golfer instead of across. */
@@ -21,7 +21,7 @@
 
   /* ---------- small shared helpers ---------- */
   /* Options come from the page address (?host=…&target=…). Anything the address leaves out falls back
-     to what was set in the console (Sim Floor > Settings), then to stein-settings.js in the floor folder (copy stein-settings.example.js and rename it), so the
+     to what was set in the console (SteinFloor > Settings), then to stein-settings.js in the floor folder (copy stein-settings.example.js and rename it), so the
      PurePlay address, your height and the like are typed once for every page. The address always wins. */
   var URLP = new URLSearchParams(location.search);
   SF.settings = (window.STEIN_SETTINGS && typeof window.STEIN_SETTINGS === 'object') ? window.STEIN_SETTINGS : {};
@@ -113,6 +113,14 @@
     }
     function send(obj) { try { ws.send(JSON.stringify(obj)); } catch (e) { /* socket gone */ } }
 
+    /* What went wrong on a page, for SteinFloor's log on the sim PC. Kept until the console answers. */
+    var paired = false, notes = [];
+    function note(n) {
+      if (direct) return;
+      if (paired) send({ type: 'log', data: n });
+      else if (notes.length < 50) notes.push(n);
+    }
+
     var stopped = false, quiet = false;
     function retry(ms, text) {
       if (stopped) return;
@@ -140,17 +148,22 @@
             if (serverId && m.data && m.data.serverInstanceId !== serverId && opts.onRestart) opts.onRestart();
             serverId = m.data && m.data.serverInstanceId;
             lastSeq = 0;
+            if (SF.setVerbose) SF.setVerbose(false);    // the console says so next if debug mode is on
             send({ type: 'pair', id: 'pair', data: { client: opts.name, version: SF.VERSION, token: getToken(), settings: direct ? undefined : inUse() } });
             break;
           case 'floor.settings':
             if (SF.useConsoleSettings(m.data) && SF.passSettings) SF.passSettings(m.data);
+            break;
+          case 'floor.debug':
+            if (SF.setVerbose) SF.setVerbose(!!(m.data && m.data.on));
             break;
           case 'pairing.pending':
             SF.status('Approve “' + opts.name + '” in the sim', 'wait');
             break;
           case 'paired':
             setToken(m.data.token);
-            backoff = 1000; quiet = false;
+            backoff = 1000; quiet = false; paired = true;
+            notes.splice(0).forEach(note);
             if (SF.setOff) SF.setOff(false);
             SF.status('Connected', 'ok');
             send({ type: 'subscribe', id: 'sub', data: { snapshot: true } });
@@ -178,6 +191,7 @@
       };
 
       ws.onclose = function (e) {
+        paired = false;
         if (stopped) return;
         if (SF.setOff) SF.setOff(e.code === 4410);
         quiet = e.code === 4410 || e.code === 4503;                              // the console is there: don't flicker between two messages
@@ -192,6 +206,6 @@
     }
 
     open();
-    return { stop: function () { stopped = true; clearTimeout(timer); clearTimeout(refreshTimer); try { ws.close(1000); } catch (e) { /* already closed */ } } };
+    return { note: note, stop: function () { stopped = true; clearTimeout(timer); clearTimeout(refreshTimer); try { ws.close(1000); } catch (e) { /* already closed */ } } };
   };
 })(window.SF = window.SF || {});

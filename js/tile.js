@@ -1,4 +1,4 @@
-/* Stein Sim Floor — builds a tile page. The tile comes from window.STEIN_TILE (tiles/*.html)
+/* SteinFloor — builds a tile page. The tile comes from window.STEIN_TILE (tiles/*.html)
    or from ?show= (tile.html?show=club). */
 (function () {
     var P = new URLSearchParams(location.search);

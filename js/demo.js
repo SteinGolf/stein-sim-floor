@@ -1,4 +1,4 @@
-/* Stein Sim Floor — scripted demo round. Produces the same events the sim sends, so every
+/* SteinFloor — scripted demo round. Produces the same events the sim sends, so every
    animation and the data panel can be seen without the sim running. Used by ?demo=1 in the
    browser and by tools/mock-sim.js (Node). */
 (function (root) {

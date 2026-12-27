@@ -1,11 +1,11 @@
-/* Stein Sim Floor — your settings, typed once for every page.
+/* SteinFloor — your settings, typed once for every page.
 
    To use: copy this file in the same folder and name the copy  stein-settings.js
    (updates never include stein-settings.js, so unzipping a new version keeps yours).
    Then refresh the Stein sources in OBS (Tools > Scripts > Refresh all Stein sources).
 
    Anything here is a default: a source's own address still wins, so  ?host=…  on one source
-   overrides it for that source only. What you set in the console (Sim Floor > Settings) wins over
+   overrides it for that source only. What you set in the console (SteinFloor > Settings) wins over
    this file too, so height and units are easier to change there. Delete a line or leave it '' to use the built-in value. */
 window.STEIN_SETTINGS = {
   // The sim PC, where the console runs. Same PC: '127.0.0.1'. OBS on another PC: the sim PC's

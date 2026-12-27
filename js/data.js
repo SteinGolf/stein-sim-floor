@@ -1,4 +1,4 @@
-/* Stein Sim Floor — data panel: club at address, then ball and shot numbers. */
+/* SteinFloor — data panel: club at address, then ball and shot numbers. */
 (function (SF) {
   'use strict';
 

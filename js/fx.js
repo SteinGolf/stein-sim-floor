@@ -1,4 +1,4 @@
-/* Stein Sim Floor — animation layer: score celebrations, hole intros, round summary. */
+/* SteinFloor — animation layer: score celebrations, hole intros, round summary. */
 (function (SF) {
   'use strict';
 
