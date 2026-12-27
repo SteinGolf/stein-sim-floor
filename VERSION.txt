@@ -3,7 +3,7 @@ Version: 1.6.5b1
 Date: 2026-12-27
 
 Open this file in your D:\Stein Golf Suite\SteinFloor folder and compare it with
-VERSION.txt on GitHub (github.com/ScubaJosh/stein-sim-floor). If the numbers
+VERSION.txt on GitHub (github.com/SteinGolf/stein-sim-floor). If the numbers
 match, you have the latest files. The same number appears in the OBS log on
 each [stein-floor] line (v=1.6.5b1) and at the top of gallery.html.
 
