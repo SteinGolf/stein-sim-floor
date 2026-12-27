@@ -340,7 +340,9 @@
      ?face=black for a black face. The scale fits the club; the red zone is the top 15% (?red=80 moves it);
      a mark on the rim shows your best this session with that club. ?best=keep remembers bests on this computer.
      ===================================================================== */
-  var GKIND = (window.STEIN_GAUGE || SF.params.get('speed') || 'ball').toLowerCase();
+  /* One dial in the element root. Everything about it is its own, so a page can have several (gspro.html). */
+  function makeGauge(root, GKIND) {
+  function q(id) { return root && root.querySelector('#' + id); }
   var GFACE = (SF.params.get('face') || 'yellow').toLowerCase();
   var GLABEL = { ball: 'Ball speed', club: 'Club speed', raw: 'Raw ball speed', smash: 'Smash' }[GKIND] || 'Ball speed';
   var A0 = 135, SWEEP = 270;                                    // degrees: 0 at bottom-left, max at bottom-right
@@ -365,7 +367,7 @@
     return 'M' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + (a2 - a1 > 180 ? 1 : 0) + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2);
   }
   function buildGauge() {
-    var root = $('d-gauge'); if (!root) return;
+    if (!root) return;
     var sc = gs.scale, black = GFACE === 'black';
     var best = gs.best[gs.club || '-'];
     var s = '<svg class="gx-svg gx-gauge' + (black ? ' black' : '') + '" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet"><defs>' +
@@ -414,9 +416,9 @@
     gNeedle();
   }
   function gNeedle() {
-    var n = $('gg-ptr'); if (!n) return;
+    var n = q('gg-ptr'); if (!n) return;
     n.setAttribute('transform', 'rotate(' + gAng(gs.shown).toFixed(2) + ' 200 200)');
-    var r = $('gg-read'); if (r && gs.has) r.textContent = gs.target.toFixed(gs.scale.dp);   // the number shows at once; only the needle swings
+    var r = q('gg-read'); if (r && gs.has) r.textContent = gs.target.toFixed(gs.scale.dp);   // the number shows at once; only the needle swings
   }
   function gStep(now) {
     var dt = gs.t ? Math.min(0.033, (now - gs.t) / 1000) : 0.016; gs.t = now;
@@ -427,13 +429,13 @@
     gNeedle();
     if (Math.abs(gs.target - gs.shown) < span * 0.0005 && Math.abs(gs.vel) < span * 0.002) {
       gs.shown = gs.target; gs.vel = 0; gNeedle(); gs.raf = null; gs.t = null;
-      var r = $('gg-read'); if (r && gs.has) r.textContent = gs.target.toFixed(gs.scale.dp);
+      var r = q('gg-read'); if (r && gs.has) r.textContent = gs.target.toFixed(gs.scale.dp);
       return;
     }
     gs.raf = requestAnimationFrame(gStep);
   }
   function gSet(v) {
-    gs.target = v; var r = $('gg-read'); if (r) r.textContent = v.toFixed(gs.scale.dp);
+    gs.target = v; var r = q('gg-read'); if (r) r.textContent = v.toFixed(gs.scale.dp);
     if (!gs.raf) { gs.t = null; gs.raf = requestAnimationFrame(gStep); }
   }
   /* A new club rescales the dial but keeps the last reading up until the next shot: on the range Pureplay
@@ -457,17 +459,20 @@
     else { gs.shown = gs.scale.min; gs.target = gs.scale.min; gs.vel = 0; }
     buildGauge();
   }
-  function gaugeShot(d, p, meta) {
-    if (!$('d-gauge')) return;
+  function shotReading(d) {
     var v = null, m = d.measured || {}, c = d.club || {};
     if (GKIND === 'ball') v = d.ballSpeedMs != null ? SF.mph(d.ballSpeedMs) : null;
     else if (GKIND === 'raw') v = m.ballSpeedMs != null ? SF.mph(m.ballSpeedMs) : (d.ballSpeedMs != null ? SF.mph(d.ballSpeedMs) : null);
     else if (GKIND === 'club') v = c.headSpeedMs != null ? SF.mph(c.headSpeedMs) : null;
     else if (GKIND === 'smash') v = c.smashFactor != null ? c.smashFactor : null;
-    if (v == null) return;
-    if (gs.lastShot === d.shotId + ':' + GKIND && gs.has) return;
-    gs.lastShot = d.shotId + ':' + GKIND;
-    gaugeClub(clubOf(p));
+    return v;
+  }
+  function gaugeRead(v, shotId, club, meta) {
+    if (!root || v == null) return;
+    if (gs.lastShot === shotId && gs.has) return;
+    gs.lastShot = shotId;
+    gaugeClub(club);
+    gs.scale = gScale(gs.club);                                // not the bigger one the last club's reading needed
     var key = gs.club || '-', prev = gs.best[key], isBest = prev == null || v > prev;
     if (isBest) { gs.best[key] = v; try { if (SF.params.get('best') === 'keep') localStorage.setItem('sf-best-' + GKIND, JSON.stringify(gs.best)); } catch (e) {} }
     fitScale(v);
@@ -475,19 +480,24 @@
     buildGauge();                                             // red zone / best mark follow the new best
     gs.has = true; gs.shown = startFrom; gs.vel = 0; gNeedle();
     gSet(v);
-    var note = $('gg-note');
+    var note = q('gg-note');
     if (note) {
       if (isBest && prev != null) {
-        note.textContent = 'New best!'; note.classList.add('hot'); var bm = $('gg-best'); if (bm) bm.classList.add('flash');
+        note.textContent = 'New best!'; note.classList.add('hot'); var bm = q('gg-best'); if (bm) bm.classList.add('flash');
         if (SF.sound && SF.sound.rev && !(meta && meta.replay)) SF.sound.rev();          // a V12 blip; &sound=0 turns it off
         if (!(meta && meta.replay)) {                         // the dial that set the best glows while the rev plays
-          var gr = $('d-gauge'); gr.classList.remove('revving'); void gr.offsetWidth; gr.classList.add('revving');
+          var gr = root; gr.classList.remove('revving'); void gr.offsetWidth; gr.classList.add('revving');
           clearTimeout(gs.revT); gs.revT = setTimeout(function () { gr.classList.remove('revving'); }, 3200);
         }
       }
       else note.textContent = 'Best ' + gs.best[key].toFixed(gs.scale.dp);
     }
   }
+  buildGauge();
+  return { club: gaugeClub, read: gaugeRead, shot: function (d, p, meta) { if (root) gaugeRead(shotReading(d), d.shotId, clubOf(p), meta); } };
+  }
+
+  var gauge = null, gaugeClub = function (c) { gauge.club(c); }, gaugeShot = function (d, p, meta) { gauge.shot(d, p, meta); };
 
   /* ---------- events ---------- */
   function cardRow(p, n) { return p.card[n] || (p.card[n] = {}); }
@@ -514,7 +524,7 @@
       case 'player.joined': P(d.playerId).hand = d.handedness || P(d.playerId).hand; break;
       case 'shot.initialized':
         g.active = d.playerId; p = P(d.playerId); if (d.club) p.club = d.club; if (d.ballLocation) p.ball = d.ballLocation;
-        if (d.clubId !== undefined) p.clubId = d.clubId; renderStrike(); renderWind(); if (clubOf(p) !== gs.club) gaugeClub(clubOf(p));
+        if (d.clubId !== undefined) p.clubId = d.clubId; renderStrike(); renderWind(); gaugeClub(clubOf(p));
         break;
       case 'player.club_changed': P(d.playerId).club = d.current; if (d.currentClubId !== undefined) P(d.playerId).clubId = d.currentClubId; renderStrike(); if (d.playerId === g.active || g.active == null) gaugeClub(clubOf(P(d.playerId))); break;
       case 'shot.launched': spinFrom(d); gaugeShot(d, P(d.playerId), meta); if (d.club) { strikeFrom(d); smashBar(d); } break;
@@ -545,10 +555,11 @@
   }
 
   // start: draw empty states, then listen to everything the data tiles hear
-  buildSpin(); renderSpin(); renderStrike(); renderWind(); renderRound(); buildGauge();
+  buildSpin(); renderSpin(); renderStrike(); renderWind(); renderRound();
+  gauge = makeGauge($('d-gauge'), (window.STEIN_GAUGE || SF.params.get('speed') || 'ball').toLowerCase());
   if (SF.data && SF.data.handle) {
     var orig = SF.data.handle;
     SF.data.handle = function (ev, d, meta) { orig(ev, d, meta); try { handle(ev, d, meta); } catch (e) { console.error('[stein-floor] graphics', e); } };
   }
-  SF.gfx = { handle: handle, idealSmash: idealSmash };
+  SF.gfx = { handle: handle, idealSmash: idealSmash, gauge: makeGauge };
 })(window.SF = window.SF || {});

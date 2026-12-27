@@ -29,20 +29,25 @@ The floor can be turned off in the console, which blanks every source until you 
 
 ## The GSPro floor
 
-`gspro.html` is a simpler floor for GSPro: one page around the ball light. In OBS add a scene, then a Browser source with this URL, 1920 wide and 1080 high, at 0,0 on the canvas:
+`gspro.html` is a simpler floor for GSPro, around the ball light. Each piece is its own OBS source, to move, size, turn or delete by itself.
 
-    http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html
+**Add it in OBS:** *Tools > Scripts*, pick `stein-refresh-all.lua` from this folder's `tools` (or press the reload arrow if it's already there), then click **Add the GSPro scene**. It makes a new scene, "Stein - GSPro", with every piece in a starting position. It never changes a scene you already have.
 
-Options go after a `?`, joined with `&`:
+To add one piece by hand, make a Browser source with the URL `http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html?piece=light` and one of these names:
 
-| Option | Does |
-|---|---|
-| `show=light` / `club` / `shot` | the light alone / plus the club and yards to the pin (what you get without it) / plus the last shot |
-| `x=875&y=450&size=310` | the middle and width of the light, in canvas pixels; the text moves with it |
-| `spin=3` | seconds it spins before it stays white; 0 spins the whole time |
-| `demo=1` | pretend shots, without the console |
+| `piece=` | Shows | Source size |
+|---|---|---|
+| `light` | the ball light, and what the floor is waiting for | 680 x 680 |
+| `club` | the club in hand | 880 x 240 |
+| `lie` | tee, fairway, rough... | 640 x 180 |
+| `pin` | yards to the pin, feet when putting | 700 x 380 |
+| `hole` | hole, par and stroke | 1080 x 260 |
+| `last` | last carry, total, and yards left or right of the aim line | 640 x 440 |
+| `ball`, `smash`, `clubspeed` | the dials, with no sounds | 400 x 400 |
 
-The data comes from the console, which reads Uneekor's log and GSPro's round file. On a new tee the yards to the pin show once you change club, because GSPro doesn't say them before that. They are left out after a shot into a hazard, and with more than one player.
+Options, joined with `&`: `spin=3` (seconds the light spins before it stays white, 0 = the whole time), `face=black` (dials), `demo=1` (pretend shots, without the console). Without `piece=` the page is the whole floor at 1920 x 1080; there `show=light` / `club` / `shot` picks how much, and `x`, `y` and `size` move the light and the rest with it.
+
+The data comes from the console, which reads Uneekor's log and GSPro's own files. GSPro doesn't say these, so they are left out: a new hole's par until its tee shot has landed, and its yards to the pin until you change club there; the stroke, lie and yards after a shot into a hazard, or with more than one player.
 
 ## One-time setup
 

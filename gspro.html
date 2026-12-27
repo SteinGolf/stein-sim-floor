@@ -8,24 +8,31 @@
 <link rel="stylesheet" href="css/gspro.css">
 </head>
 <body>
-<!-- The whole GSPro floor in one OBS Browser Source: 1920 x 1080 at 0,0, filling the canvas.
-     Options: show=light|club|shot  x= y= size= (the ball light, in canvas pixels)  spin=  demo=1 -->
+<!-- The GSPro floor. In OBS each piece is a Browser Source of its own: gspro.html?piece=light, club, lie, pin,
+     hole, last, ball, smash or clubspeed (tools/stein-refresh-all.lua adds them all). A piece fills its source.
+     Without piece= it is the whole floor in one page, 1920 x 1080. Options: README. -->
 <div id="gs">
-  <div class="gs-spot"></div>
-  <div class="t-ready" id="light"><div class="ring"></div><div class="dot"></div></div>
-  <div class="gs-club" id="club"></div>
-  <div class="gs-pin" id="pin" hidden><div class="k">To pin</div><div class="big"><span id="pin-n"></span><small id="pin-u"></small></div></div>
-  <div class="gs-last" id="last" hidden>
-    <div id="main"><div class="k" id="main-k"></div><div class="big"><span id="main-n"></span><small id="main-u"></small></div></div>
+  <div class="piece" id="p-light"><div class="gs-spot"></div><div class="t-ready" id="light"><div class="ring"></div><div class="dot"></div></div></div>
+  <div class="piece" id="p-club"><span id="club"></span></div>
+  <div class="piece" id="p-lie"><span id="lie"></span></div>
+  <div class="piece" id="p-pin"><div class="k">To pin</div><div class="big"><span id="pin-n"></span><small id="pin-u"></small></div></div>
+  <div class="piece" id="p-hole"><div id="hole"></div><div id="hole-sub"></div></div>
+  <div class="piece" id="p-last">
+    <div class="k" id="main-k"></div><div class="big"><span id="main-n"></span><small id="main-u"></small></div>
     <div class="two">
       <div id="total"><div class="k">Total</div><b id="total-n"></b><small>yds</small></div>
-      <div id="speed"><div class="k">Ball speed</div><b id="speed-n"></b><small>mph</small></div>
+      <div id="off"><div class="k" id="off-k"></div><b id="off-n"></b><small id="off-u">yds</small></div>
     </div>
   </div>
+  <div class="piece dial" id="p-ball"></div>
+  <div class="piece dial" id="p-smash"></div>
+  <div class="piece dial" id="p-clubspeed"></div>
 </div>
 <div id="status"></div>
 <script src="stein-settings.js" onerror="this.remove()"></script>
 <script src="js/pureplay.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/graphics.js"></script>
 <script src="js/gspro.js"></script>
 </body>
 </html>
