@@ -92,12 +92,13 @@
   };
 
   /* ---------- the connection ----------
-     opts: { key, name, onEvent(name, data, msg), onRestart() } */
+     opts: { key, name, onEvent(name, data, msg), onRestart(), sim, onDown() }
+     sim: 'gspro' asks the console for the GSPro floor's feed instead of PurePlay's (js/gspro.js). */
   SF.connect = function (opts) {
     var host = SF.params.get('host') || '127.0.0.1';  // 127.0.0.1, not localhost: the sim is IPv4-only
-    var direct = SF.params.get('direct') === '1';
+    var direct = SF.params.get('direct') === '1' && !opts.sim;
     var port = direct ? SF.num('port', 9770) : SF.num('consolePort', 8780);
-    var url = 'ws://' + host + ':' + port + (direct ? '/' : '/floor');
+    var url = 'ws://' + host + ':' + port + (direct ? '/' : '/floor') + (opts.sim ? '?sim=' + opts.sim : '');
     var who = direct ? 'Sim' : 'Console';
     var tokenKey = 'steinfloor_token_' + opts.key;
     var ws, timer, refreshTimer, backoff = 1000, lastSeq = 0, serverId = null, retryAfter = 0;
@@ -165,6 +166,7 @@
             backoff = 1000; quiet = false; paired = true;
             notes.splice(0).forEach(note);
             if (SF.setOff) SF.setOff(false);
+            if (opts.sim) break;                      // its feed says what it's waiting for, and needs no subscribing
             SF.status('Connected', 'ok');
             send({ type: 'subscribe', id: 'sub', data: { snapshot: true } });
             break;
@@ -175,6 +177,9 @@
               // Another source's approval prompt was already showing: back off and try again (by then the key is saved).
               if (m.id === 'pair' && m.error.code === 'bad_request') { try { ws.close(); } catch (err) { /* ignore */ } }
             }
+            break;
+          case 'floor.gspro':
+            opts.onEvent(m.type, m.data || {}, m);
             break;
           case 'event':
             if (lastSeq && m.seq !== lastSeq + 1) send({ type: 'state.get', id: 'resync' }); // missed something
@@ -193,6 +198,7 @@
       ws.onclose = function (e) {
         paired = false;
         if (stopped) return;
+        if (opts.onDown) opts.onDown();
         if (SF.setOff) SF.setOff(e.code === 4410);
         quiet = e.code === 4410 || e.code === 4503;                              // the console is there: don't flicker between two messages
         if (e.code === 4410) { retry(2000, 'Turned off in the console'); return; }

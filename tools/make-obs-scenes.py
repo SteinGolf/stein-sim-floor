@@ -6,6 +6,7 @@
 Scenes:
   Stein - In Round      every in-round panel placed for Joshua's bay (canvas 1920 x 1080, nothing rotated:
                         the top of the canvas points at the Eye Mini, so tiles read upright from the stance)
+  Stein - GSPro         the simple GSPro floor: one page filling the canvas
   Stein - Calibration   grid.html filling the canvas, to photograph and fine-tune positions
 
 Who reads what: the animations (screen side) and the strip behind the border are for everyone, so they
@@ -53,6 +54,8 @@ IN_ROUND = [
 # mat is x 700-1000, y 400-500 (7-5 to 9-4); the aim line is the line between rows 4 and 5 (y 500).
 CALIBRATION = [('Calibration Grid', 'grid.html', '', (0, 0, 1920, 1080), 1)]
 
+GSPRO = [('GSPro Floor', 'gspro.html', '', (0, 0, 1920, 1080), 1)]
+
 COMMON = {'prev_ver': 553648131, 'mixers': 255, 'sync': 0, 'flags': 0, 'volume': 1.0, 'balance': 0.5,
           'enabled': True, 'muted': False, 'push-to-mute': False, 'push-to-mute-delay': 0,
           'push-to-talk': False, 'push-to-talk-delay': 0, 'hotkeys': {}, 'deinterlace_mode': 0,
@@ -93,11 +96,12 @@ def scene(name, rows):
     sources.append(s); return s
 
 scene('Stein - In Round', IN_ROUND)
+scene('Stein - GSPro', GSPRO)
 scene('Stein - Calibration', CALIBRATION)
 
 collection = {
     'name': 'Stein Floor', 'current_scene': 'Stein - In Round', 'current_program_scene': 'Stein - In Round',
-    'scene_order': [{'name': 'Stein - In Round'}, {'name': 'Stein - Calibration'}],
+    'scene_order': [{'name': 'Stein - In Round'}, {'name': 'Stein - GSPro'}, {'name': 'Stein - Calibration'}],
     'sources': sources, 'groups': [], 'quick_transitions': [], 'transitions': [], 'saved_projectors': [],
     'current_transition': 'Fade', 'transition_duration': 300, 'preview_locked': False,
     'scaling_enabled': False, 'scaling_level': 0, 'scaling_off_x': 0.0, 'scaling_off_y': 0.0, 'modules': {}}

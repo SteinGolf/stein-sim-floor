@@ -27,6 +27,23 @@ The floor can be turned off in the console, which blanks every source until you 
 
 **If the floor's folder moved** (it used to be `D:\stein-sim-floor-main`): in OBS open *Tools > Scripts*, remove the old `stein-refresh-all.lua`, click **+** and pick the one in the new folder's `tools`, then click **Use this folder for all Stein sources**. Only the folder in each address changes; sizes, positions and options stay. It works on the scene collection that's open, so do it once in each. A refresh hotkey has to be set again.
 
+## The GSPro floor
+
+`gspro.html` is a simpler floor for GSPro: one page around the ball light. In OBS add a scene, then a Browser source with this URL, 1920 wide and 1080 high, at 0,0 on the canvas:
+
+    http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html
+
+Options go after a `?`, joined with `&`:
+
+| Option | Does |
+|---|---|
+| `show=light` / `club` / `shot` | the light alone / plus the club and yards to the pin (what you get without it) / plus the last shot |
+| `x=875&y=450&size=310` | the middle and width of the light, in canvas pixels; the text moves with it |
+| `spin=3` | seconds it spins before it stays white; 0 spins the whole time |
+| `demo=1` | pretend shots, without the console |
+
+The data comes from the console, which reads Uneekor's log and GSPro's round file. On a new tee the yards to the pin show once you change club, because GSPro doesn't say them before that. They are left out after a shot into a hazard, and with more than one player.
+
 ## One-time setup
 
 ### 1. Get the files on the sim PC

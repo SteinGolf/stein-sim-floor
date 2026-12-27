@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stein Floor — GSPro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/floor.css">
+<link rel="stylesheet" href="css/gspro.css">
+</head>
+<body>
+<!-- The whole GSPro floor in one OBS Browser Source: 1920 x 1080 at 0,0, filling the canvas.
+     Options: show=light|club|shot  x= y= size= (the ball light, in canvas pixels)  spin=  demo=1 -->
+<div id="gs">
+  <div class="gs-spot"></div>
+  <div class="t-ready" id="light"><div class="ring"></div><div class="dot"></div></div>
+  <div class="gs-club" id="club"></div>
+  <div class="gs-pin" id="pin" hidden><div class="k">To pin</div><div class="big"><span id="pin-n"></span><small id="pin-u"></small></div></div>
+  <div class="gs-last" id="last" hidden>
+    <div id="main"><div class="k" id="main-k"></div><div class="big"><span id="main-n"></span><small id="main-u"></small></div></div>
+    <div class="two">
+      <div id="total"><div class="k">Total</div><b id="total-n"></b><small>yds</small></div>
+      <div id="speed"><div class="k">Ball speed</div><b id="speed-n"></b><small>mph</small></div>
+    </div>
+  </div>
+</div>
+<div id="status"></div>
+<script src="stein-settings.js" onerror="this.remove()"></script>
+<script src="js/pureplay.js"></script>
+<script src="js/gspro.js"></script>
+</body>
+</html>
