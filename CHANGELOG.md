@@ -2,6 +2,10 @@
 
 ## Unreleased (next version)
 
+## 1.6.0b1 — 2026-12-27
+
+- **Settings from the console.** Your height, low point units, which way shots point, flipping the picture, sounds and standings can be changed in the console (Sim Floor > Settings). The floor reloads itself to use a change. A source's own address still wins, then the console, then `stein-settings.js`. Needs console 1.6.0b1 or newer; not used with `direct: '1'`.
+
 ## 1.5.2b3 — 2026-12-24
 
 - **One PurePlay connection.** The floor now connects to the console on the sim PC (`ws://<host>:8780/floor`) instead of to PurePlay, so PurePlay sees one app for SteinDash, the voice caddie and the floor. The console has to be running (1.5.2b3 or newer). There is nothing to approve, and "Stein Floor" can be removed from PurePlay's Accessories.

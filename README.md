@@ -1,12 +1,14 @@
 # Stein Sim Floor
 
-**Current version: 1.5.2b3** (newer than 2.8; all the Stein products now share one version number) (also in `VERSION.txt`). Compare the `VERSION.txt` in your folder with the one on GitHub to know whether you're up to date.
+**Current version: 1.6.0b1** (newer than 2.8; all the Stein products now share one version number) (also in `VERSION.txt`). Compare the `VERSION.txt` in your folder with the one on GitHub to know whether you're up to date.
 
 **Settings, typed once (`stein-settings.js`):** copy `stein-settings.example.js` in the floor folder, name the copy `stein-settings.js`, and fill in what you need: the sim PC's address (`host`) if OBS runs on a different PC, your `height` and `units` for the low point. Every page uses it; a source's own `?host=` still wins. Updates never include `stein-settings.js`, so unzipping a new version keeps yours. No file, or nothing filled in, works with everything on the same PC.
 
+**Settings from the console:** your height, low point units, which way shots point, flipping the picture, sounds and standings can be changed in the console on the sim PC (Sim Floor > Settings), and every page reloads itself to use them. They win over `stein-settings.js`; an option in a source's own address wins over both.
+
 **Running OBS on a second PC:** find the sim PC's address: it's the number in the address the iPad uses, such as `192.168.1.23` (reserve it in your router so it doesn't change). On the second PC put the floor folder, OBS and the floor projector, and set `host` in `stein-settings.js` to that address. There is nothing to approve. Use a wired network if you can; the connection is unencrypted, so home network only.
 
-**Docs (PDF, one per version, in `docs/`):** *Panels & Options* (setup, floor layout, every option), *Tile Reference* (a section per tile: address, every `?` / `&` option, OBS Interact keys, debug options and a picture) and *Animation Workbook* (every animation with screenshots). The newest PDFs are the v2.8 ones, which also cover 1.5.2b3, except that the floor now connects through the console (below).
+**Docs (PDF, one per version, in `docs/`):** *Panels & Options* (setup, floor layout, every option), *Tile Reference* (a section per tile: address, every `?` / `&` option, OBS Interact keys, debug options and a picture) and *Animation Workbook* (every animation with screenshots). The newest PDFs are the v2.8 ones, which also cover 1.6.0b1, except that the floor now connects through the console and can be set up there (below).
 
 Floor projection for the Stein Golf sim bay. It works with Pureplay and runs as three OBS sources on the overhead (downward) projector:
 

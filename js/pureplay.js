@@ -6,7 +6,7 @@
 (function (SF) {
   'use strict';
 
-  SF.VERSION = '1.5.2b3';
+  SF.VERSION = '1.6.0b1';
 
   /* Portrait: a source taller than it is wide (the strip above the mat, the strip behind the border)
      gets the "portrait" class, so titles wrap and birds fly away from the golfer instead of across. */
@@ -21,18 +21,50 @@
 
   /* ---------- small shared helpers ---------- */
   /* Options come from the page address (?host=…&target=…). Anything the address leaves out falls back
-     to stein-settings.js in the floor folder (copy stein-settings.example.js and rename it), so the
+     to what was set in the console (Sim Floor > Settings), then to stein-settings.js in the floor folder (copy stein-settings.example.js and rename it), so the
      PurePlay address, your height and the like are typed once for every page. The address always wins. */
   var URLP = new URLSearchParams(location.search);
   SF.settings = (window.STEIN_SETTINGS && typeof window.STEIN_SETTINGS === 'object') ? window.STEIN_SETTINGS : {};
+  function own(k) {
+    if (URLP.has(k)) return URLP.get(k);
+    var v = SF.settings[k];
+    return v == null || v === '' ? null : String(v);
+  }
+  /* The console's floor settings arrive over the connection, after a page has read its options. So they
+     are kept in this browser, and the pages reload when they change. Not used with direct=1. */
+  var CONSOLE_KEY = 'steinfloor_console', CONSOLE_KEYS = ['height', 'units', 'target', 'mirror', 'sound', 'standings'];
+  function pick(o) {
+    var out = {};
+    CONSOLE_KEYS.forEach(function (k) { if (o && typeof o[k] === 'string' && o[k] !== '') out[k] = o[k]; });
+    return out;
+  }
+  function stored() { try { return pick(JSON.parse(localStorage.getItem(CONSOLE_KEY) || '{}')); } catch (e) { return {}; } }
+  var fromConsole = own('direct') === '1' ? {} : stored();
   SF.params = {
-    get: function (k) {
-      if (URLP.has(k)) return URLP.get(k);
-      var v = SF.settings[k];
-      return v == null || v === '' ? null : String(v);
-    },
-    has: function (k) { return URLP.has(k) || (SF.settings[k] != null && SF.settings[k] !== ''); }
+    get: function (k) { return !URLP.has(k) && fromConsole[k] != null ? fromConsole[k] : own(k); },
+    has: function (k) { return SF.params.get(k) !== null; }
   };
+  /* Keeps new console settings and reloads the page to use them. Returns true when it's going to. If they
+     can't be saved here the page stays as it is, or it would reload forever. */
+  SF.useConsoleSettings = function (data) {
+    var now = JSON.stringify(pick(data));
+    if (own('direct') === '1' || now === JSON.stringify(fromConsole)) return false;
+    try { localStorage.setItem(CONSOLE_KEY, now); } catch (e) { /* checked below */ }
+    if (JSON.stringify(stored()) !== now) return false;
+    clearTimeout(reloadTimer);
+    reloadTimer = setTimeout(function () { location.reload(); }, 400);     // long enough to tell the other sources
+    return true;
+  };
+  var reloadTimer;
+  /* What this page really uses, so the console can show it. */
+  function inUse() {
+    var get = SF.params.get;
+    return {
+      height: get('height') || '', units: (get('units') || '').toLowerCase() === 'cm' ? 'cm' : 'in',
+      target: (get('target') || 'right').toLowerCase(), mirror: get('mirror') === '1' ? '1' : '0',
+      sound: get('sound') === '0' ? '0' : '1', standings: get('standings') === '0' ? '0' : '1'
+    };
+  }
   SF.num = function (k, d) { var v = parseFloat(SF.params.get(k)); return isFinite(v) ? v : d; };
   SF.M_TO_YD = 1.0936133; SF.M_TO_FT = 3.2808399; SF.MS_TO_MPH = 2.2369363;
   SF.yd = function (m) { return m == null ? null : m * SF.M_TO_YD; };
@@ -108,7 +140,10 @@
             if (serverId && m.data && m.data.serverInstanceId !== serverId && opts.onRestart) opts.onRestart();
             serverId = m.data && m.data.serverInstanceId;
             lastSeq = 0;
-            send({ type: 'pair', id: 'pair', data: { client: opts.name, version: SF.VERSION, token: getToken() } });
+            send({ type: 'pair', id: 'pair', data: { client: opts.name, version: SF.VERSION, token: getToken(), settings: direct ? undefined : inUse() } });
+            break;
+          case 'floor.settings':
+            if (SF.useConsoleSettings(m.data) && SF.passSettings) SF.passSettings(m.data);
             break;
           case 'pairing.pending':
             SF.status('Approve “' + opts.name + '” in the sim', 'wait');

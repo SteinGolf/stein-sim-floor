@@ -33,6 +33,9 @@
       if (ch && isLeader) ch.postMessage({ t: 'off', on: off });
     };
 
+    // Changed in the console: the leader hears it and tells the rest.
+    SF.passSettings = function (data) { if (ch && isLeader) ch.postMessage({ t: 'settings', data: data }); };
+
     if (SF.params.get('bg') === 'black') document.body.classList.add('preview-bg');
     if (SF.params.get('status') === '0') { var s = document.getElementById('status'); if (s) s.style.display = 'none'; }
     if (SF.params.get('debug') === '1') {
@@ -166,6 +169,7 @@
       if (isLeader) return;
       if (!followLogged && (m.t === 'ev' || m.t === 'replay' || m.t === 'status')) { followLogged = true; diag('following the leader (sharing works)'); }
       if (m.t === 'ev') { lastBeat = Date.now(); remember(m.name, m.data, m.refresh ? { requestId: 'turns' } : null); deliver(m.name, m.data); }
+      else if (m.t === 'settings') { lastBeat = Date.now(); SF.useConsoleSettings(m.data); }
       else if (m.t === 'off') { lastBeat = Date.now(); blank(m.on); }
       else if (m.t === 'status') { lastBeat = Date.now(); baseStatus(m.text, m.kind); }
       else if (m.t === 'replay' && m.to === myId) {

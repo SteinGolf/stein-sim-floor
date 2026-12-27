@@ -5,7 +5,8 @@
    Then refresh the Stein sources in OBS (Tools > Scripts > Refresh all Stein sources).
 
    Anything here is a default: a source's own address still wins, so  ?host=…  on one source
-   overrides it for that source only. Delete a line or leave it '' to use the built-in value. */
+   overrides it for that source only. What you set in the console (Sim Floor > Settings) wins over
+   this file too, so height and units are easier to change there. Delete a line or leave it '' to use the built-in value. */
 window.STEIN_SETTINGS = {
   // The sim PC, where the console runs. Same PC: '127.0.0.1'. OBS on another PC: the sim PC's
   // address, the same number the iPad uses, e.g. '192.168.1.50'.
