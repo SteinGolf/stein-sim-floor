@@ -7,6 +7,9 @@
       "name": "Stein - In Round"
     },
     {
+      "name": "Stein - GSPro"
+    },
+    {
       "name": "Stein - Calibration"
     }
   ],
@@ -30,7 +33,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Animations",
-      "uuid": "47355165-1c53-4ab5-9cb5-2320882c4468",
+      "uuid": "b872d9b3-42c9-4bd6-9439-02a6fa887d2f",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -64,7 +67,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Shot Shape",
-      "uuid": "e2bbef04-6854-4578-b0e2-a214f782657d",
+      "uuid": "b6df5107-c914-4be3-b875-890d2e9f5cf7",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -98,7 +101,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Hole",
-      "uuid": "a6ec9797-505c-4596-b0c2-3160a8ac617a",
+      "uuid": "b5318981-f789-4cc3-8c2c-a955e5ab0e73",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -132,7 +135,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "To Pin",
-      "uuid": "603be747-a937-45e0-a832-be3bb73149d9",
+      "uuid": "34e0a139-2f3b-4f50-bd79-0f9e53515f4a",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -166,7 +169,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Wind",
-      "uuid": "256d658a-eb99-463e-85f5-3a1578266a7b",
+      "uuid": "e66b01cb-9314-40d3-b4b6-5082bc5b5b54",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -200,7 +203,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Lie",
-      "uuid": "4d2367ee-cf4e-4cfd-a876-ddb13726dc29",
+      "uuid": "f1bf8fbe-9add-4ce8-804a-5c8bf18f5cb4",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -234,7 +237,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Club",
-      "uuid": "3b50b24a-5629-4fc1-b5b5-ecd8690da1ba",
+      "uuid": "3f18345c-6545-4703-92f2-b5387da340a4",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -268,7 +271,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Ready",
-      "uuid": "9143e031-68f0-4390-8d97-6e1b73a576ea",
+      "uuid": "178c957d-708e-464d-a37d-7676e1e73e54",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -302,7 +305,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Distance",
-      "uuid": "c9d59e1d-bf2b-4481-9267-8e410da36b5c",
+      "uuid": "a6d79ad2-f3c7-4cd3-a4cc-e301a06a3532",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -336,7 +339,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Gauge - Ball Speed",
-      "uuid": "cd2987aa-b33e-469e-8617-9742406a6f07",
+      "uuid": "d44abdcc-3bdd-4135-9066-01da80acce6e",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -370,7 +373,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Gauge - Smash",
-      "uuid": "fe8a95e8-3c05-4206-96e1-431b92a214f2",
+      "uuid": "d822b814-a1d5-48c1-9e2c-f2f900bd250d",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -404,7 +407,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Gauge - Club Speed",
-      "uuid": "15748f15-28ec-4a3a-b67f-76140f48dca6",
+      "uuid": "de5af747-3d72-49db-814a-ecf1ecd425fd",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -438,7 +441,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Next Player",
-      "uuid": "b581afd8-bc65-4f99-9566-b5fda8a519ac",
+      "uuid": "36249078-f3ca-4707-952d-52c8b09c966c",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -472,7 +475,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Leaderboard",
-      "uuid": "7049e720-8400-44ac-a7b0-830f7b800f68",
+      "uuid": "edf00941-f4f2-48a7-ad19-39acbb193777",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -506,7 +509,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Stein - In Round",
-      "uuid": "599cefd9-6996-4294-af99-8112b7344d72",
+      "uuid": "964684a8-2472-4b93-aeee-fe9c130951c9",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -515,7 +518,7 @@
         "items": [
           {
             "name": "Animations",
-            "source_uuid": "47355165-1c53-4ab5-9cb5-2320882c4468",
+            "source_uuid": "b872d9b3-42c9-4bd6-9439-02a6fa887d2f",
             "visible": true,
             "locked": false,
             "rot": 270.0,
@@ -554,7 +557,7 @@
           },
           {
             "name": "Shot Shape",
-            "source_uuid": "e2bbef04-6854-4578-b0e2-a214f782657d",
+            "source_uuid": "b6df5107-c914-4be3-b875-890d2e9f5cf7",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -593,7 +596,7 @@
           },
           {
             "name": "Hole",
-            "source_uuid": "a6ec9797-505c-4596-b0c2-3160a8ac617a",
+            "source_uuid": "b5318981-f789-4cc3-8c2c-a955e5ab0e73",
             "visible": true,
             "locked": false,
             "rot": 270.0,
@@ -632,7 +635,7 @@
           },
           {
             "name": "To Pin",
-            "source_uuid": "603be747-a937-45e0-a832-be3bb73149d9",
+            "source_uuid": "34e0a139-2f3b-4f50-bd79-0f9e53515f4a",
             "visible": true,
             "locked": false,
             "rot": 270.0,
@@ -671,7 +674,7 @@
           },
           {
             "name": "Wind",
-            "source_uuid": "256d658a-eb99-463e-85f5-3a1578266a7b",
+            "source_uuid": "e66b01cb-9314-40d3-b4b6-5082bc5b5b54",
             "visible": true,
             "locked": false,
             "rot": 270.0,
@@ -710,7 +713,7 @@
           },
           {
             "name": "Lie",
-            "source_uuid": "4d2367ee-cf4e-4cfd-a876-ddb13726dc29",
+            "source_uuid": "f1bf8fbe-9add-4ce8-804a-5c8bf18f5cb4",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -749,7 +752,7 @@
           },
           {
             "name": "Club",
-            "source_uuid": "3b50b24a-5629-4fc1-b5b5-ecd8690da1ba",
+            "source_uuid": "3f18345c-6545-4703-92f2-b5387da340a4",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -788,7 +791,7 @@
           },
           {
             "name": "Ready",
-            "source_uuid": "9143e031-68f0-4390-8d97-6e1b73a576ea",
+            "source_uuid": "178c957d-708e-464d-a37d-7676e1e73e54",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -827,7 +830,7 @@
           },
           {
             "name": "Distance",
-            "source_uuid": "c9d59e1d-bf2b-4481-9267-8e410da36b5c",
+            "source_uuid": "a6d79ad2-f3c7-4cd3-a4cc-e301a06a3532",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -866,7 +869,7 @@
           },
           {
             "name": "Gauge - Ball Speed",
-            "source_uuid": "cd2987aa-b33e-469e-8617-9742406a6f07",
+            "source_uuid": "d44abdcc-3bdd-4135-9066-01da80acce6e",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -905,7 +908,7 @@
           },
           {
             "name": "Gauge - Smash",
-            "source_uuid": "fe8a95e8-3c05-4206-96e1-431b92a214f2",
+            "source_uuid": "d822b814-a1d5-48c1-9e2c-f2f900bd250d",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -944,7 +947,7 @@
           },
           {
             "name": "Gauge - Club Speed",
-            "source_uuid": "15748f15-28ec-4a3a-b67f-76140f48dca6",
+            "source_uuid": "de5af747-3d72-49db-814a-ecf1ecd425fd",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -983,7 +986,7 @@
           },
           {
             "name": "Next Player",
-            "source_uuid": "b581afd8-bc65-4f99-9566-b5fda8a519ac",
+            "source_uuid": "36249078-f3ca-4707-952d-52c8b09c966c",
             "visible": true,
             "locked": false,
             "rot": 270.0,
@@ -1022,7 +1025,7 @@
           },
           {
             "name": "Leaderboard",
-            "source_uuid": "7049e720-8400-44ac-a7b0-830f7b800f68",
+            "source_uuid": "edf00941-f4f2-48a7-ad19-39acbb193777",
             "visible": false,
             "locked": false,
             "rot": 270.0,
@@ -1080,8 +1083,110 @@
       "deinterlace_field_order": 0,
       "monitoring_type": 0,
       "private_settings": {},
+      "name": "GSPro Floor",
+      "uuid": "d56450a1-a64c-47a0-814a-4b96a1686062",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": false,
+        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html",
+        "width": 1920,
+        "height": 1080,
+        "css": "",
+        "reroute_audio": false,
+        "shutdown": false,
+        "restart_when_active": false,
+        "fps_custom": false
+      }
+    },
+    {
+      "prev_ver": 553648131,
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "name": "Stein - GSPro",
+      "uuid": "c9c101bf-1dfc-47f7-bae9-19df65948882",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "GSPro Floor",
+            "source_uuid": "d56450a1-a64c-47a0-814a-4b96a1686062",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 1920.0,
+              "y": 1080.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 1,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          }
+        ]
+      }
+    },
+    {
+      "prev_ver": 553648131,
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
       "name": "Calibration Grid",
-      "uuid": "7663733e-9abc-4a8e-8afc-16e339294756",
+      "uuid": "d866e2ab-13ec-49ef-83c9-7e41a0c52bcb",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1115,7 +1220,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Stein - Calibration",
-      "uuid": "f4675351-f197-44d8-9bca-506deb59074d",
+      "uuid": "03013f47-58e1-45a4-bee6-31b5d99ed2c5",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1124,7 +1229,7 @@
         "items": [
           {
             "name": "Calibration Grid",
-            "source_uuid": "7663733e-9abc-4a8e-8afc-16e339294756",
+            "source_uuid": "d866e2ab-13ec-49ef-83c9-7e41a0c52bcb",
             "visible": true,
             "locked": false,
             "rot": 0.0,
