@@ -33,7 +33,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Animations",
-      "uuid": "b872d9b3-42c9-4bd6-9439-02a6fa887d2f",
+      "uuid": "ba84b657-2392-4ce7-95ce-8758aa2cb8e9",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -67,7 +67,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Shot Shape",
-      "uuid": "b6df5107-c914-4be3-b875-890d2e9f5cf7",
+      "uuid": "83208e61-a7ee-4ce6-b2a4-86ecc76b2f2b",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -101,7 +101,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Hole",
-      "uuid": "b5318981-f789-4cc3-8c2c-a955e5ab0e73",
+      "uuid": "655f3e84-10c7-4761-a1a0-a8cd005a85f2",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -135,7 +135,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "To Pin",
-      "uuid": "34e0a139-2f3b-4f50-bd79-0f9e53515f4a",
+      "uuid": "927b3c51-5bb4-49f7-b3bc-0b3496c5febc",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -169,7 +169,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Wind",
-      "uuid": "e66b01cb-9314-40d3-b4b6-5082bc5b5b54",
+      "uuid": "57268dfd-c4e8-4b8e-aaf3-341a86bc1eb9",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -203,7 +203,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Lie",
-      "uuid": "f1bf8fbe-9add-4ce8-804a-5c8bf18f5cb4",
+      "uuid": "9472c59d-6a96-42ed-b29e-24b7ab6ac91d",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -237,7 +237,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Club",
-      "uuid": "3f18345c-6545-4703-92f2-b5387da340a4",
+      "uuid": "c7af17da-4edc-413d-9819-e6188d6d8500",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -271,7 +271,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Ready",
-      "uuid": "178c957d-708e-464d-a37d-7676e1e73e54",
+      "uuid": "4e5ea05b-7666-4c7e-84e7-b7423de5a40f",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -305,7 +305,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Distance",
-      "uuid": "a6d79ad2-f3c7-4cd3-a4cc-e301a06a3532",
+      "uuid": "350a4090-3d0b-4806-8712-c5a130e8a071",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -339,7 +339,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Gauge - Ball Speed",
-      "uuid": "d44abdcc-3bdd-4135-9066-01da80acce6e",
+      "uuid": "52fd6e8e-e6da-410d-b33b-e4173b98955f",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -373,7 +373,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Gauge - Smash",
-      "uuid": "d822b814-a1d5-48c1-9e2c-f2f900bd250d",
+      "uuid": "dc81c32b-34c4-45de-a20a-7374e48a0a38",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -407,7 +407,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Gauge - Club Speed",
-      "uuid": "de5af747-3d72-49db-814a-ecf1ecd425fd",
+      "uuid": "278c50d9-bee5-4d17-b8db-76c52226cbb1",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -441,7 +441,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Next Player",
-      "uuid": "36249078-f3ca-4707-952d-52c8b09c966c",
+      "uuid": "a961400d-f565-4353-8c5d-afab63c14c01",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -475,7 +475,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Leaderboard",
-      "uuid": "edf00941-f4f2-48a7-ad19-39acbb193777",
+      "uuid": "de765abf-e94f-4e14-b0ce-5c878c23d17e",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -509,7 +509,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Stein - In Round",
-      "uuid": "964684a8-2472-4b93-aeee-fe9c130951c9",
+      "uuid": "a36c003b-76a1-42f2-b13f-8365f797f535",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -518,7 +518,7 @@
         "items": [
           {
             "name": "Animations",
-            "source_uuid": "b872d9b3-42c9-4bd6-9439-02a6fa887d2f",
+            "source_uuid": "ba84b657-2392-4ce7-95ce-8758aa2cb8e9",
             "visible": true,
             "locked": false,
             "rot": 270.0,
@@ -557,7 +557,7 @@
           },
           {
             "name": "Shot Shape",
-            "source_uuid": "b6df5107-c914-4be3-b875-890d2e9f5cf7",
+            "source_uuid": "83208e61-a7ee-4ce6-b2a4-86ecc76b2f2b",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -596,7 +596,7 @@
           },
           {
             "name": "Hole",
-            "source_uuid": "b5318981-f789-4cc3-8c2c-a955e5ab0e73",
+            "source_uuid": "655f3e84-10c7-4761-a1a0-a8cd005a85f2",
             "visible": true,
             "locked": false,
             "rot": 270.0,
@@ -635,7 +635,7 @@
           },
           {
             "name": "To Pin",
-            "source_uuid": "34e0a139-2f3b-4f50-bd79-0f9e53515f4a",
+            "source_uuid": "927b3c51-5bb4-49f7-b3bc-0b3496c5febc",
             "visible": true,
             "locked": false,
             "rot": 270.0,
@@ -674,7 +674,7 @@
           },
           {
             "name": "Wind",
-            "source_uuid": "e66b01cb-9314-40d3-b4b6-5082bc5b5b54",
+            "source_uuid": "57268dfd-c4e8-4b8e-aaf3-341a86bc1eb9",
             "visible": true,
             "locked": false,
             "rot": 270.0,
@@ -713,7 +713,7 @@
           },
           {
             "name": "Lie",
-            "source_uuid": "f1bf8fbe-9add-4ce8-804a-5c8bf18f5cb4",
+            "source_uuid": "9472c59d-6a96-42ed-b29e-24b7ab6ac91d",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -752,7 +752,7 @@
           },
           {
             "name": "Club",
-            "source_uuid": "3f18345c-6545-4703-92f2-b5387da340a4",
+            "source_uuid": "c7af17da-4edc-413d-9819-e6188d6d8500",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -791,7 +791,7 @@
           },
           {
             "name": "Ready",
-            "source_uuid": "178c957d-708e-464d-a37d-7676e1e73e54",
+            "source_uuid": "4e5ea05b-7666-4c7e-84e7-b7423de5a40f",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -830,7 +830,7 @@
           },
           {
             "name": "Distance",
-            "source_uuid": "a6d79ad2-f3c7-4cd3-a4cc-e301a06a3532",
+            "source_uuid": "350a4090-3d0b-4806-8712-c5a130e8a071",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -869,7 +869,7 @@
           },
           {
             "name": "Gauge - Ball Speed",
-            "source_uuid": "d44abdcc-3bdd-4135-9066-01da80acce6e",
+            "source_uuid": "52fd6e8e-e6da-410d-b33b-e4173b98955f",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -908,7 +908,7 @@
           },
           {
             "name": "Gauge - Smash",
-            "source_uuid": "d822b814-a1d5-48c1-9e2c-f2f900bd250d",
+            "source_uuid": "dc81c32b-34c4-45de-a20a-7374e48a0a38",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -947,7 +947,7 @@
           },
           {
             "name": "Gauge - Club Speed",
-            "source_uuid": "de5af747-3d72-49db-814a-ecf1ecd425fd",
+            "source_uuid": "278c50d9-bee5-4d17-b8db-76c52226cbb1",
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -986,7 +986,7 @@
           },
           {
             "name": "Next Player",
-            "source_uuid": "36249078-f3ca-4707-952d-52c8b09c966c",
+            "source_uuid": "a961400d-f565-4353-8c5d-afab63c14c01",
             "visible": true,
             "locked": false,
             "rot": 270.0,
@@ -1025,7 +1025,7 @@
           },
           {
             "name": "Leaderboard",
-            "source_uuid": "edf00941-f4f2-48a7-ad19-39acbb193777",
+            "source_uuid": "de765abf-e94f-4e14-b0ce-5c878c23d17e",
             "visible": false,
             "locked": false,
             "rot": 270.0,
@@ -1083,15 +1083,287 @@
       "deinterlace_field_order": 0,
       "monitoring_type": 0,
       "private_settings": {},
-      "name": "GSPro Floor",
-      "uuid": "d56450a1-a64c-47a0-814a-4b96a1686062",
+      "name": "GSPro - Light",
+      "uuid": "bf9bc4a4-49d1-4c2f-9b0a-16bb1f47b0a7",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
         "is_local_file": false,
-        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html",
-        "width": 1920,
-        "height": 1080,
+        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html?piece=light",
+        "width": 680,
+        "height": 680,
+        "css": "",
+        "reroute_audio": false,
+        "shutdown": false,
+        "restart_when_active": false,
+        "fps_custom": false
+      }
+    },
+    {
+      "prev_ver": 553648131,
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "name": "GSPro - Club",
+      "uuid": "e7c034fc-d0e3-4adf-b718-98f498b30f11",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": false,
+        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html?piece=club",
+        "width": 880,
+        "height": 240,
+        "css": "",
+        "reroute_audio": false,
+        "shutdown": false,
+        "restart_when_active": false,
+        "fps_custom": false
+      }
+    },
+    {
+      "prev_ver": 553648131,
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "name": "GSPro - Lie",
+      "uuid": "bc69afb3-a256-4f9d-ae68-50cf260794fc",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": false,
+        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html?piece=lie",
+        "width": 640,
+        "height": 180,
+        "css": "",
+        "reroute_audio": false,
+        "shutdown": false,
+        "restart_when_active": false,
+        "fps_custom": false
+      }
+    },
+    {
+      "prev_ver": 553648131,
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "name": "GSPro - To Pin",
+      "uuid": "fdd78415-cd12-4b81-81be-a2613e01470e",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": false,
+        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html?piece=pin",
+        "width": 700,
+        "height": 380,
+        "css": "",
+        "reroute_audio": false,
+        "shutdown": false,
+        "restart_when_active": false,
+        "fps_custom": false
+      }
+    },
+    {
+      "prev_ver": 553648131,
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "name": "GSPro - Hole",
+      "uuid": "3b36955a-0d40-4eb3-9d7b-2377f347008a",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": false,
+        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html?piece=hole",
+        "width": 1080,
+        "height": 260,
+        "css": "",
+        "reroute_audio": false,
+        "shutdown": false,
+        "restart_when_active": false,
+        "fps_custom": false
+      }
+    },
+    {
+      "prev_ver": 553648131,
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "name": "GSPro - Last Shot",
+      "uuid": "7f3b71f0-078b-42cd-9a73-fc1a3a2dae59",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": false,
+        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html?piece=last",
+        "width": 640,
+        "height": 440,
+        "css": "",
+        "reroute_audio": false,
+        "shutdown": false,
+        "restart_when_active": false,
+        "fps_custom": false
+      }
+    },
+    {
+      "prev_ver": 553648131,
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "name": "GSPro - Dial Ball Speed",
+      "uuid": "79db1f14-208b-4922-bbf8-5c9480ed4d04",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": false,
+        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html?piece=ball",
+        "width": 400,
+        "height": 400,
+        "css": "",
+        "reroute_audio": false,
+        "shutdown": false,
+        "restart_when_active": false,
+        "fps_custom": false
+      }
+    },
+    {
+      "prev_ver": 553648131,
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "name": "GSPro - Dial Smash",
+      "uuid": "008c65e3-cca4-4c1f-ae1a-a7d5e8ef13ce",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": false,
+        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html?piece=smash",
+        "width": 400,
+        "height": 400,
+        "css": "",
+        "reroute_audio": false,
+        "shutdown": false,
+        "restart_when_active": false,
+        "fps_custom": false
+      }
+    },
+    {
+      "prev_ver": 553648131,
+      "mixers": 255,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "name": "GSPro - Dial Club Speed",
+      "uuid": "6c64e916-6e24-4b35-98d0-1be9343562ad",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": false,
+        "url": "http://absolute/D:/Stein%20Golf%20Suite/SteinFloor/gspro.html?piece=clubspeed",
+        "width": 400,
+        "height": 400,
         "css": "",
         "reroute_audio": false,
         "shutdown": false,
@@ -1118,22 +1390,22 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Stein - GSPro",
-      "uuid": "c9c101bf-1dfc-47f7-bae9-19df65948882",
+      "uuid": "32c0b1f9-e452-4e92-bd2c-1f39fec50d39",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
-        "id_counter": 1,
+        "id_counter": 9,
         "custom_size": false,
         "items": [
           {
-            "name": "GSPro Floor",
-            "source_uuid": "d56450a1-a64c-47a0-814a-4b96a1686062",
+            "name": "GSPro - Light",
+            "source_uuid": "bf9bc4a4-49d1-4c2f-9b0a-16bb1f47b0a7",
             "visible": true,
             "locked": false,
             "rot": 0.0,
             "pos": {
-              "x": 0.0,
-              "y": 0.0
+              "x": 705.0,
+              "y": 280.0
             },
             "scale": {
               "x": 1.0,
@@ -1144,14 +1416,326 @@
             "bounds_align": 0,
             "bounds_crop": false,
             "bounds": {
-              "x": 1920.0,
-              "y": 1080.0
+              "x": 340.0,
+              "y": 340.0
             },
             "crop_left": 0,
             "crop_top": 0,
             "crop_right": 0,
             "crop_bottom": 0,
             "id": 1,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "GSPro - Club",
+            "source_uuid": "e7c034fc-d0e3-4adf-b718-98f498b30f11",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 655.0,
+              "y": 145.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 440.0,
+              "y": 120.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 2,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "GSPro - Lie",
+            "source_uuid": "bc69afb3-a256-4f9d-ae68-50cf260794fc",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 1105.0,
+              "y": 160.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 320.0,
+              "y": 90.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 3,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "GSPro - To Pin",
+            "source_uuid": "fdd78415-cd12-4b81-81be-a2613e01470e",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 310.0,
+              "y": 350.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 350.0,
+              "y": 190.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 4,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "GSPro - Hole",
+            "source_uuid": "3b36955a-0d40-4eb3-9d7b-2377f347008a",
+            "visible": true,
+            "locked": false,
+            "rot": 270.0,
+            "pos": {
+              "x": 30.0,
+              "y": 1080.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 1080.0,
+              "y": 260.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 5,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "GSPro - Last Shot",
+            "source_uuid": "7f3b71f0-078b-42cd-9a73-fc1a3a2dae59",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 1105.0,
+              "y": 345.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 320.0,
+              "y": 220.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 6,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "GSPro - Dial Ball Speed",
+            "source_uuid": "79db1f14-208b-4922-bbf8-5c9480ed4d04",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 1435.0,
+              "y": 300.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 200.0,
+              "y": 200.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 7,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "GSPro - Dial Smash",
+            "source_uuid": "008c65e3-cca4-4c1f-ae1a-a7d5e8ef13ce",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 1435.0,
+              "y": 500.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 200.0,
+              "y": 200.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 8,
+            "group_item_backup": false,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "GSPro - Dial Club Speed",
+            "source_uuid": "6c64e916-6e24-4b35-98d0-1be9343562ad",
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 1435.0,
+              "y": 700.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds": {
+              "x": 200.0,
+              "y": 200.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 9,
             "group_item_backup": false,
             "scale_filter": "disable",
             "blend_method": "default",
@@ -1186,7 +1770,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Calibration Grid",
-      "uuid": "d866e2ab-13ec-49ef-83c9-7e41a0c52bcb",
+      "uuid": "223bc70d-22ad-4b14-9e24-191aa43077ff",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1220,7 +1804,7 @@
       "monitoring_type": 0,
       "private_settings": {},
       "name": "Stein - Calibration",
-      "uuid": "03013f47-58e1-45a4-bee6-31b5d99ed2c5",
+      "uuid": "11a6e42e-c200-42dd-8e61-275dfafcf59e",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1229,7 +1813,7 @@
         "items": [
           {
             "name": "Calibration Grid",
-            "source_uuid": "d866e2ab-13ec-49ef-83c9-7e41a0c52bcb",
+            "source_uuid": "223bc70d-22ad-4b14-9e24-191aa43077ff",
             "visible": true,
             "locked": false,
             "rot": 0.0,
